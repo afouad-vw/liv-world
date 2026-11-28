@@ -351,9 +351,6 @@ h4{font-size:11px;margin:18px 0 9px}
 }
 
 #panel .tabs,#conn .pills{overflow-x:auto;overflow-y:hidden;touch-action:pan-x;overscroll-behavior:contain;flex:none}
-
-#glw,#birds{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-#world.gl>img{visibility:hidden}
 </style>
 </head>
 <body class="m-intro">
@@ -662,71 +659,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){if(mode==='vert')closeV();el
  else if(mode==='conn'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();conn.querySelector(`[data-act=${e.key==='ArrowRight'?'cnext':'cprev'}]`).click()}});
 addEventListener('resize',()=>{VW=innerWidth;VH=innerHeight;apply();if(mode==='vert')gsap.set(view,{clipPath:`circle(${R()}px at 50% 50%)`})});
 
-
-/* ---------- living world: water, heat, cloud light, day ↔ dusk, birds (continuous, non-repeating) ---------- */
-const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-(function living(){
- const glc=document.createElement('canvas');glc.id='glw';stage.prepend(glc);
- let gl=null,isGL2=false;try{gl=glc.getContext('webgl2',{antialias:false,alpha:false});isGL2=!!gl;if(!gl)gl=glc.getContext('webgl',{antialias:false,alpha:false})}catch(e){}
- if(!gl){glc.remove();return}
- const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
- const FS=`precision highp float;uniform sampler2D uDay,uDusk;uniform vec2 uRes;uniform vec3 uCam;uniform float uDpr,uT,uMix,uMo;
- float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
- float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
- float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}
- void main(){vec2 px=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)/uDpr;vec2 uv=(px-uCam.xy)/(vec2(1000.,558.14)*uCam.z);
-  if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.){gl_FragColor=vec4(.024,.063,.059,1.);return;}
-  vec3 c0=texture2D(uDay,uv).rgb;float t=uT*uMo;
-  float water=smoothstep(.06,.16,c0.b-c0.r)*smoothstep(.15,.32,c0.b);
-  float sand=smoothstep(.06,.18,c0.r-c0.b)*smoothstep(.45,.7,c0.r)*(1.-smoothstep(.22,.42,uv.y));
-  vec2 q=uv*vec2(1000.,558.)*.06;
-  vec2 d=vec2(fbm(q+vec2(t*.05,t*.031))-.5,fbm(q*1.3+vec2(-t*.043,t*.057)+7.)-.5);
-  vec2 uv2=uv+d*.0017*water;uv2.x+=sin(uv.y*900.+t*2.3+fbm(uv*40.+t*.2)*6.)*.00022*sand;
-  vec3 c=texture2D(uDay,uv2).rgb,k=texture2D(uDusk,uv2).rgb;
-  vec2 sq=uv*vec2(760.,424.)+vec2(t*.21,-t*.14);float sp=smoothstep(.82,.97,n(sq))*smoothstep(.6,.9,n(sq*.37+3.1))*water*.55*(.6+.4*sin(t*1.3+sq.x));
-  float ca=(fbm(q*2.+vec2(t*.07,-t*.05))-.5)*.11*water;
-  c=c*(1.+ca)+vec3(1.,.95,.85)*sp*(1.-uMix);k=k*(1.+ca*.6)+vec3(.8,.9,1.)*sp*.35;
-  float cl=fbm(uv*vec2(2.3,4.1)+vec2(t*.0042,t*.0016));c*=mix(1.,.87,smoothstep(.5,.76,cl));
-  float warm=.5+.5*sin(t*.05+fbm(uv*1.5+t*.003)*3.);c*=1.+.018*warm;
-  gl_FragColor=vec4(mix(c,k,uMix),1.);}`;
- const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o};
- const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
- if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){glc.remove();return}
- gl.useProgram(pr);const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
- const ap=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);
- const U=n=>gl.getUniformLocation(pr,n);const uRes=U('uRes'),uCam=U('uCam'),uDpr=U('uDpr'),uT=U('uT'),uMix=U('uMix'),uMo=U('uMo');
- gl.uniform1i(U('uDay'),0);gl.uniform1i(U('uDusk'),1);
- function tex(unit,im){const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
-  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-  if(isGL2){gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)}else gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);return t}
- const dayEl=$('#day'),duskEl=$('#dusk');let tDay=null,tDusk=null;const DPR=Math.min(devicePixelRatio||1,mob()?1.5:2);
- function size(){glc.width=Math.round(innerWidth*DPR);glc.height=Math.round(innerHeight*DPR);gl.viewport(0,0,glc.width,glc.height)}size();addEventListener('resize',size);
- const t0=performance.now();
- function frame(){requestAnimationFrame(frame);
-  if(!tDay&&dayEl.complete&&dayEl.naturalWidth){tDay=tex(0,dayEl);world.classList.add('gl')}
-  if(!tDusk&&duskEl.complete&&duskEl.naturalWidth){tDusk=tex(1,duskEl)}
-  if(!tDay)return;gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tDusk||tDay);
-  const t=(performance.now()-t0)/1000;
-  const cyc=RM||!tDusk?0:(.5-.5*Math.cos(t*Math.PI*2/300))*.9;
-  const forced=+gsap.getProperty(duskEl,'opacity')||0;
-  gl.uniform2f(uRes,glc.width,glc.height);gl.uniform3f(uCam,TX,TY,S);gl.uniform1f(uDpr,DPR);gl.uniform1f(uT,t);gl.uniform1f(uMix,tDusk?Math.max(cyc,forced):0);gl.uniform1f(uMo,RM?0:1);
-  gl.drawArrays(gl.TRIANGLES,0,3)}
- frame();
- /* birds: flocks arrive at random times on random paths, so nothing repeats */
- if(RM)return;const bc=document.createElement('canvas');bc.id='birds';stage.insertBefore(bc,$('#zoom'));const bx=bc.getContext('2d');const BD=Math.min(devicePixelRatio||1,2);
- function bsize(){bc.width=innerWidth*BD;bc.height=innerHeight*BD}bsize();addEventListener('resize',bsize);
- const flocks=[];let next=performance.now()+3000+Math.random()*5000;
- function spawn(now){const dir=Math.random()<.5?1:-1,y0=.06+Math.random()*.42,n=3+Math.floor(Math.random()*5),dur=26000+Math.random()*20000,lift=(Math.random()-.5)*.12;
-  flocks.push({dir,y0,lift,t0:now,dur,birds:Array.from({length:n},(_,i)=>({dx:-i*(.006+Math.random()*.006)*dir,dy:(i%2?1:-1)*Math.ceil(i/2)*(.006+Math.random()*.004),ph:Math.random()*6,sp:7+Math.random()*3}))});next=now+9000+Math.random()*22000}
- function bframe(now){requestAnimationFrame(bframe);if(now>next&&flocks.length<2)spawn(now);bx.setTransform(BD,0,0,BD,0,0);bx.clearRect(0,0,innerWidth,innerHeight);
-  const dusk=+gsap.getProperty($('#dusk'),'opacity')||0;bx.strokeStyle=`rgba(${dusk>.5?'225,235,240':'28,30,30'},.7)`;bx.lineCap='round';bx.lineWidth=1.3;
-  for(let f=flocks.length-1;f>=0;f--){const F=flocks[f],u=(now-F.t0)/F.dur;if(u>1){flocks.splice(f,1);continue}
-   const fx=F.dir>0?-.08+u*1.16:1.08-u*1.16,fy=F.y0+Math.sin(u*Math.PI)*F.lift;
-   for(const b of F.birds){const wx=fx+b.dx,wy=fy+b.dy+Math.sin(now/900+b.ph)*.003,x=TX+wx*W*S,y=TY+wy*H*S,sz=Math.max(2.2,Math.min(5.5,S*3.2)),fl=Math.sin(now/1000*b.sp+b.ph);
-    bx.beginPath();bx.moveTo(x-sz,y-sz*.35*fl);bx.quadraticCurveTo(x-sz*.4,y-sz*.2,x,y);bx.quadraticCurveTo(x+sz*.4,y-sz*.2,x+sz,y-sz*.35*fl);bx.stroke()}}}
- requestAnimationFrame(bframe);
-})();
 /* ---------- intro, toast, loading ---------- */
 function say(t,ms=5200){toast.textContent=t;toast.classList.add('show');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('show'),ms)}
 let tourTl=null;function enter(route){mode='world';setBody();pinsEl.classList.remove('off');if(!route)setHash();gsap.to('#intro',{autoAlpha:0,duration:.6,ease:'power2.in'});
