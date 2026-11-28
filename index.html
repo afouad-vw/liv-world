@@ -9,74 +9,86 @@
 <style>
 /* VOICE: cinematic, calm, premium: a drone flight over one destination
    IDEA: the portfolio as a place; each vertical is one landmark, LIV is the heart they ring
-   PICTURE: one photoreal 4K aerial (day and dusk), close-up portals that open from each landmark
-   COLOUR and TYPE: the photo leads; ink white on dark scrims, one accent per vertical; Sora + Inter
-   LAYOUT: fixed stage, text bottom-left (bottom sheet on phones), chapter rail right */
-:root{color-scheme:dark;--ink:#f4f7f5;--mut:rgba(244,247,245,.72);--bg:#06100f;--mint:#29be9c}
+   PICTURE: one photoreal aerial (day and dusk), close-up aerials per landmark, scene portals per category
+   COLOUR and TYPE: the photo leads; frosted glass panels, one accent per vertical; Sora + Inter
+   LAYOUT: fixed stage, glass panel bottom-left (bottom sheet on phones), chapter rail right */
+:root{color-scheme:dark;--ink:#f4f7f5;--mut:rgba(244,247,245,.74);--bg:#06100f}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
 #stage{position:fixed;inset:0;overflow:hidden;background:#06100f}
-#world{position:absolute;left:0;top:0;width:1000px;height:558.14px;transform-origin:0 0;will-change:transform}
+#world{position:absolute;left:0;top:0;width:1000px;height:558.14px;transform-origin:0 0;will-change:transform;backface-visibility:hidden}
 #world img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
 #dusk{opacity:0}
 #trails{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .tr{fill:none;stroke-linecap:round}
-.glow{stroke-width:2.6;opacity:.35;filter:blur(1.2px)}
+.glow{stroke-width:2.4;opacity:.3}
 .core{stroke-width:.7}
 .pulse{opacity:0}
-.halo{fill:none;stroke:#fff;stroke-width:.5;opacity:0}
-#haze{position:absolute;inset:-20%;pointer-events:none;opacity:0}
-.cl{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,250,240,.85),rgba(255,250,240,0))}
+#haze{position:absolute;inset:-20%;pointer-events:none;opacity:0;will-change:transform,opacity}
+.cl{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,250,240,.8),rgba(255,250,240,0))}
+.lay{position:absolute;inset:0;opacity:0;visibility:hidden;overflow:hidden}
+.lay img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform;transform-origin:50% 50%}
 #portal{position:absolute;inset:0;clip-path:circle(0px at 50% 50%);will-change:clip-path}
-#portal .ph{position:absolute;inset:0;opacity:0}
-#portal .ph img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;will-change:transform}
 #ring{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
 #ring i{position:absolute;left:0;top:0;border:1.5px solid rgba(255,255,255,.9);border-radius:50%;transform:translate(-50%,-50%);opacity:0}
-#grade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(130% 100% at 50% 45%,transparent 55%,rgba(3,8,8,.55) 100%),linear-gradient(to top,rgba(3,9,9,.78) 0%,rgba(3,9,9,.25) 34%,transparent 55%)}
-#grade2{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(3,9,9,.78) 0%,rgba(3,9,9,.4) 36%,transparent 62%);opacity:0}
-#dim{position:absolute;inset:0;background:#040a0a;pointer-events:none;opacity:.55}
+#grade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(130% 100% at 50% 45%,transparent 60%,rgba(3,8,8,.45) 100%),linear-gradient(to top,rgba(3,9,9,.45) 0%,transparent 35%)}
+#dim{position:absolute;inset:0;background:#040a0a;pointer-events:none;opacity:.5}
 #pins{position:absolute;inset:0;pointer-events:none}
-.pin{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:0;opacity:0;pointer-events:none;cursor:pointer;background:none;border:0;padding:0;color:var(--ink)}
-.pin b{display:flex;align-items:center;gap:8px;padding:7px 13px 7px 10px;border-radius:999px;background:rgba(6,16,15,.58);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);font:600 13px/1 Sora,Arial,sans-serif;letter-spacing:.02em;white-space:nowrap}
+.pin{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;opacity:0;pointer-events:none;cursor:pointer;background:none;border:0;padding:0;color:var(--ink);will-change:transform}
+.pin b{display:flex;align-items:center;gap:8px;padding:7px 13px 7px 10px;border-radius:999px;background:rgba(6,16,15,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);font:600 13px/1 Sora,Arial,sans-serif;letter-spacing:.02em;white-space:nowrap}
 .pin b i{width:8px;height:8px;border-radius:50%;background:var(--c)}
-.pin span{width:1px;height:34px;background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,0))}
+.pin b small{font:400 12px Inter,Arial,sans-serif;color:var(--mut)}
+.pin span{width:1px;height:30px;background:linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,0))}
 .pin em{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25),0 0 18px 4px var(--c)}
 .pin:hover b,.pin:focus-visible b{border-color:var(--c);outline:none}
 #hud{position:fixed;inset:0;pointer-events:none;z-index:3}
-.beat{position:absolute;left:clamp(20px,5vw,80px);bottom:clamp(28px,7vh,80px);width:min(560px,44vw);opacity:0;visibility:hidden}
-.beat.top{bottom:auto;top:clamp(80px,13vh,130px);width:min(460px,36vw)}
-.beat.center{left:50%;bottom:auto;top:50%;transform:translate(-50%,-50%);width:min(820px,90vw);text-align:center}
-.eb{display:flex;align-items:center;gap:10px;font:500 13px/1.3 Inter,Arial,sans-serif;color:var(--mut);margin:0 0 14px;flex-wrap:wrap}
+.beat{position:absolute;left:clamp(20px,5vw,80px);bottom:clamp(24px,6vh,72px);width:min(540px,42vw);opacity:0;visibility:hidden;padding:26px 28px 24px;border-radius:22px;background:rgba(7,18,18,.42);-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.beat.wide{width:min(660px,50vw)}
+.beat.top{left:0;right:0;margin:0 auto;bottom:clamp(18px,3.5vh,36px);width:min(760px,62vw);padding:20px 26px;text-align:center}
+.beat.top .eb{justify-content:center}.beat.top h2{font-size:clamp(28px,3vw,42px)}.beat.top .lead{margin:8px auto 0;max-width:60ch}
+.beat.top .flows{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));text-align:left;gap:10px 18px}
+.beat.center{left:50%;bottom:auto;top:50%;transform:translate(-50%,-50%);width:min(780px,90vw);text-align:center;padding:36px 40px}
+.eb{display:flex;align-items:center;gap:10px;font:500 13px/1.3 Inter,Arial,sans-serif;color:var(--mut);margin:0 0 12px;flex-wrap:wrap}
 .center .eb{justify-content:center}
 .eb i{width:22px;height:2px;background:var(--c,#fff);border-radius:2px}
 .tag{padding:3px 10px;border:1px solid rgba(255,255,255,.25);border-radius:999px;color:var(--ink);font-size:12.5px}
-h1{font:600 clamp(88px,16vw,220px)/.86 Sora,Arial,sans-serif;letter-spacing:-.04em;margin:0}
-h2{font:600 clamp(40px,5.2vw,76px)/1 Sora,Arial,sans-serif;letter-spacing:-.025em;margin:0 0 6px;text-wrap:balance}
-h2 small{display:block;font:400 clamp(17px,1.6vw,21px)/1.3 Sora,Arial,sans-serif;letter-spacing:0;color:var(--mut);margin-top:10px}
-.lead{font:400 clamp(16px,1.35vw,19px)/1.5 Inter,Arial,sans-serif;color:rgba(244,247,245,.88);margin:14px 0 18px;max-width:46ch}
-.center .lead{margin-inline:auto}
-.items{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}
+h1{font:600 clamp(84px,14vw,200px)/.86 Sora,Arial,sans-serif;letter-spacing:-.04em;margin:0}
+h2{font:600 clamp(34px,4.2vw,60px)/1.02 Sora,Arial,sans-serif;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2 small{display:block;font:400 clamp(16px,1.4vw,19px)/1.3 Sora,Arial,sans-serif;letter-spacing:0;color:var(--mut);margin-top:8px}
+.lead{font:400 clamp(15.5px,1.2vw,17.5px)/1.55 Inter,Arial,sans-serif;color:rgba(244,247,245,.9);margin:12px 0 16px}
+.beat>.lead:last-child{margin-bottom:0}
+.center .lead{margin-inline:auto;max-width:56ch}
+.items{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}
 .items li{border-top:1px solid rgba(255,255,255,.2);padding-top:10px}
-.items b{display:block;font:600 15px/1.3 Sora,Arial,sans-serif}
-.items span{display:block;font-size:14px;color:var(--mut);margin-top:3px}
-.flows{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.flows li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;border-top:1px solid rgba(255,255,255,.18);padding-top:10px}
-.flows .k{display:flex;align-items:center;gap:7px;font:600 14px Sora,Arial,sans-serif;white-space:nowrap}
+.items b{display:block;font:600 14.5px/1.3 Sora,Arial,sans-serif}
+.items span{display:block;font-size:13.5px;color:var(--mut);margin-top:3px}
+.cats{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:10px}
+.cats li{display:grid;gap:7px}
+.cats figure{margin:0;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#1b2a29;border:1px solid rgba(255,255,255,.14)}
+.cats img{width:100%;height:100%;object-fit:cover;display:block}
+.cats b{font:600 13px/1.25 Sora,Arial,sans-serif}
+.model{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.model li{display:grid;grid-template-columns:96px 1fr;gap:12px;border-top:1px solid rgba(255,255,255,.18);padding-top:9px;font-size:14.5px}
+.model li b{font:600 12.5px/1.6 Sora,Arial,sans-serif;color:var(--c,#fff)}
+.model li span{color:rgba(244,247,245,.88)}
+.flows{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.flows li{display:grid;gap:3px;border-top:1px solid rgba(255,255,255,.18);padding-top:9px}
+.flows .k{display:flex;align-items:center;gap:7px;font:600 13.5px Sora,Arial,sans-serif}
 .flows .k i{width:8px;height:8px;border-radius:50%;background:var(--c)}
-.flows span{font-size:15px;color:rgba(244,247,245,.86)}
-.hint{display:inline-flex;align-items:center;gap:10px;margin-top:26px;color:var(--mut);font-size:14px}
-.hint i{width:1px;height:38px;background:linear-gradient(#fff,transparent);animation:drip 1.8s ease-in-out infinite}
+.flows span{font-size:14.5px;color:rgba(244,247,245,.86)}
+.hint{display:inline-flex;align-items:center;gap:10px;margin-top:22px;color:var(--mut);font-size:14px}
+.hint i{width:1px;height:34px;background:linear-gradient(#fff,transparent);animation:drip 1.8s ease-in-out infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.btn{pointer-events:auto;margin-top:22px;min-height:46px;padding:12px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(6,16,15,.4);color:var(--ink);font:600 15px Sora,Arial,sans-serif;cursor:pointer}
+.btn{pointer-events:auto;margin-top:18px;min-height:46px;padding:12px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(6,16,15,.3);color:var(--ink);font:600 15px Sora,Arial,sans-serif;cursor:pointer}
 .btn:hover,.btn:focus-visible{background:rgba(255,255,255,.12);outline:none}
-.fine{font-size:13px;color:var(--mut);margin-top:16px}
+.fine{font-size:13px;color:var(--mut);margin:14px 0 0}
 #top{position:fixed;left:0;right:0;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:18px clamp(20px,5vw,80px);pointer-events:none;background:linear-gradient(rgba(3,9,9,.5),transparent)}
 #top b{font:700 18px Sora,Arial,sans-serif;letter-spacing:.06em}
 #top span{font:400 14px Sora,Arial,sans-serif;color:var(--mut)}
 #prog{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#29be9c,#f2a93b);z-index:6}
 #rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:6;display:grid}
 #rail button{position:relative;width:40px;height:28px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
-#rail button::before{content:"";width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4);transition:all .35s}
+#rail button::before{content:"";width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45);transition:all .35s}
 #rail button.on::before{width:6px;height:18px;border-radius:4px;background:#fff}
 #rail button span{position:absolute;right:38px;top:50%;transform:translateY(-50%);white-space:nowrap;font:500 13px Sora,Arial,sans-serif;background:rgba(6,16,15,.75);padding:5px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
 #rail button:hover span,#rail button:focus-visible span{opacity:1}
@@ -84,42 +96,56 @@ h2 small{display:block;font:400 clamp(17px,1.6vw,21px)/1.3 Sora,Arial,sans-serif
 #loader div{text-align:center}
 #loader b{display:block;font:600 64px/1 Sora,Arial,sans-serif;letter-spacing:-.03em}
 #loader span{display:block;margin-top:14px;font:400 14px Sora,Arial,sans-serif;color:var(--mut)}
+#loader i{display:block;width:180px;height:2px;margin:18px auto 0;background:rgba(255,255,255,.15);overflow:hidden;border-radius:2px}
+#loader i::after{content:"";display:block;height:100%;width:var(--p,0%);background:#29be9c;transition:width .3s}
 #loader.done{opacity:0;visibility:hidden}
 #scroll{position:relative;z-index:1}
 @media (max-width:820px){
-  .beat{left:16px;right:16px;width:auto;bottom:18px}
-  .beat.top{bottom:auto;top:clamp(80px,13vh,130px);width:min(460px,36vw)}
-.beat.center{left:50%;right:auto;width:92vw}
-  .beat.top{top:auto;bottom:18px;width:auto}
-  .items{grid-template-columns:minmax(0,1fr);gap:8px}
-  .items li{padding-top:7px}.items span{font-size:13.5px}
-  .lead{margin:10px 0 12px}
-  h2 small{margin-top:6px}
+  .beat,.beat.wide,.beat.top{left:12px;right:12px;width:auto;top:auto;bottom:12px;padding:18px 18px 16px;border-radius:18px}
+  .beat.center{left:50%;right:auto;top:50%;bottom:auto;width:92vw;padding:26px 20px}
+  .items{grid-template-columns:minmax(0,1fr);gap:7px}
+  .items li{padding-top:7px}.items span{font-size:13px}
+  .cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .cats figure{aspect-ratio:16/9}
+  .model li{grid-template-columns:78px 1fr;font-size:13.5px}
+  .lead{margin:8px 0 12px}
   #rail{display:none}
-  .pin b{font-size:12px;padding:6px 10px 6px 8px}
-  .pin span{height:22px}
-  #grade{background:radial-gradient(130% 100% at 50% 40%,transparent 55%,rgba(3,8,8,.5) 100%),linear-gradient(to top,rgba(3,9,9,.9) 0%,rgba(3,9,9,.55) 42%,transparent 66%)}
+  .pin b{font-size:12.5px;padding:6px 11px 6px 9px;flex-wrap:wrap;max-width:160px;row-gap:2px;line-height:1.15;white-space:normal}.pin b small{font-size:12px;flex-basis:100%;padding-left:16px}
+  .pin span{height:20px}
 }
+#mnav{display:none}
+@media (max-width:820px){
+  #top{pointer-events:auto}
+  #mnav{display:inline-flex;margin-left:auto;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(6,16,15,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);font:600 13px Sora,Arial,sans-serif;cursor:pointer}
+  #sheet{position:fixed;left:10px;right:10px;top:64px;z-index:9;max-height:72vh;overflow:auto;padding:8px;border-radius:18px;background:rgba(7,18,18,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.16);display:grid;grid-template-columns:1fr 1fr;gap:4px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:all .25s}
+  #sheet.open{opacity:1;visibility:visible;transform:none}
+  #sheet button{min-height:46px;text-align:left;padding:10px 14px;border-radius:12px;border:0;background:rgba(255,255,255,.05);color:var(--ink);font:500 14px Sora,Arial,sans-serif;display:flex;align-items:center;gap:8px}
+  #sheet button i{width:8px;height:8px;border-radius:50%;background:var(--c,#fff)}
+  #sheet button.on{background:rgba(255,255,255,.16)}
+}
+#sheet{display:none}
+@media (max-width:820px){#sheet{display:grid}}
 @media (prefers-reduced-motion:reduce){.hint i{animation:none}}
 </style>
 </head>
 <body>
-<div id="loader"><div><b>LIV</b><span id="lp">Loading the world · 0%</span></div></div>
+<div id="loader"><div><b>LIV</b><span id="lp">Loading the world</span><i id="lbar"></i></div></div>
 <div id="stage">
   <div id="world">
     <img id="day" alt="Aerial view of the LIV world at golden hour: six landmark buildings around a circular reflecting pool between the Red Sea and the desert">
     <img id="dusk" alt="" aria-hidden="true">
     <svg id="trails" viewBox="0 0 1000 558.14" aria-hidden="true"></svg>
   </div>
+  <div id="zoom"></div>
   <div id="haze"></div>
   <div id="ring"><i></i><i></i><i></i></div>
   <div id="pins"></div>
   <div id="portal"></div>
-  <div id="grade"></div><div id="grade2"></div>
+  <div id="grade"></div>
   <div id="dim"></div>
 </div>
 <div id="prog"></div>
-<header id="top"><b>LIV</b><span id="chap">One world</span></header>
+<header id="top"><b>LIV</b><span id="chap">One world</span><button id="mnav" aria-expanded="false" aria-controls="sheet">Chapters <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button></header><nav id="sheet" aria-label="Chapters"></nav>
 <nav id="rail" aria-label="Chapters"></nav>
 <div id="hud"></div>
 <main id="scroll"></main>
@@ -131,148 +157,177 @@ h2 small{display:block;font:400 clamp(17px,1.6vw,21px)/1.3 Sora,Arial,sans-serif
 {
 const MOB=matchMedia('(max-width:820px)').matches, SFX=MOB?'_m':'';
 const W=1000,H=558.14;
-/* landmarks, normalised to the aerial */
 const L={
- liv:{n:'LIV',s:'The heart',c:'#e8efe9',x:.505,y:.515},
+ liv:{n:'LIV',s:'Group holding',c:'#e8efe9',x:.505,y:.515},
  sal:{n:'SAL',s:'Hospitality & Experiences',c:'#29be9c',x:.245,y:.64},
  tcs:{n:'TCS',s:'Education & Consulting',c:'#f2a93b',x:.296,y:.43},
  roux:{n:'Roux',s:'Technology Lab',c:'#5cc8ff',x:.441,y:.37},
- mrkt:{n:'MRKT',s:'Retail & Commerce',c:'#f07a5a',x:.603,y:.38},
+ mrkt:{n:'MRKT',s:'Manufacturing, Retail & Commerce',c:'#f07a5a',x:.603,y:.38},
  reel:{n:'REEL',s:'Media & Content',c:'#e46f8c',x:.78,y:.47},
  seed:{n:'SEED',s:'Innovation Capital',c:'#9bcb5a',x:.794,y:.68},
- gcc:{n:'Dynamic Directions',s:'Gateway to the GCC',c:'#d9e4f2',x:.594,y:.09}
+ gcc:{n:'Dynamic Directions',s:'GCC gateway',c:'#d9e4f2',x:.594,y:.09}
 };
-const PH=['tcs','sal_hotel','sal_living','sal_journeys','roux','mrkt','reel','seed','gcc'];
+/* verticals: overview image + categories with images */
+const VERT=[
+ {k:'tcs',no:1,area:'Education &amp; Consulting',sub:'The Cooking School',over:'tcs',line:'Where the craft is learned, practised and shared.',cats:[
+  ['tcs_classes','Cooking classes &amp; programmes','Original and accredited cooking programmes, from recreational classes to professional diplomas.',[['For','Individuals and families (B2C); teams and institutions (B2B).'],['Model','Course and programme fees. Accredited programmes are delivered with international partners.']]],
+  ['tcs_camps','Camps &amp; retreats','Immersive culinary camps and retreats in inspiring places.',[['For','Travellers and food lovers (B2C); corporate offsites and team building (B2B).'],['Model','Packaged programmes, hosted with SAL destinations.']]],
+  ['tcs_comp','Cooking competitions','Competitions that discover talent and build the brand.',[['For','Amateur and student chefs (B2C); corporate and partner-branded competitions (B2B).'],['Model','Entries, sponsorships and media, produced with REEL.']]],
+  ['tcs_consult','Culinary consultancy','Expertise for restaurants, hotels and developers.',[['For','Restaurants, hotels, developers and food businesses (B2B).'],['Scope','Concepts, menus, product development, R&amp;D, kitchen design, operational solutions and production management.'],['Model','Project fees and retainers.']]]]},
+ {k:'sal',no:2,area:'Hospitality &amp; Experiences',sub:'Hospitality as experiences',over:'sal_over',line:'SAL is not just hotels. It turns food and hospitality into experiences.',cats:[
+  ['sal_hotel','Hotel experiences','Boutique hotels, with experiences built in.',[['For','Guests and travellers.'],['Model','Operated by SAL; assets typically funded by developer partners.']]],
+  ['sal_living','Living experiences','Serviced apartments and branded residences.',[['For','Residents, owners and developers.'],['Model','Residences carrying the SAL brand and services, operated by SAL.']]],
+  ['sal_food','Food experiences','Quick service restaurants, fine catering and a fine cloud kitchen.',[['For','Guests, hotels, developers and home diners.'],['Model','Own QSR concepts and fine catering. The same catering kitchen runs a fine cloud kitchen, delivering high-end food.']]],
+  ['sal_journeys','Travel &amp; tourism experiences','Food, wellness, sea and culture experiences.',[['For','Tourists and travellers.'],['Model','Curated experiences; cooking experiences delivered through TCS.']]]]},
+ {k:'roux',no:3,area:'Technology Lab',sub:'Technology for food &amp; hospitality',over:'roux',line:'A lab that builds technology for the F&amp;H industry, starting with our own portfolio.',cats:[
+  ['roux_food','Food &amp; culinary solutions','Technology for kitchens, culinary schools and food businesses.',[['For','TCS, MRKT and SAL food first; then the wider industry.'],['Model','Built and proven in-house, then offered to the market.']]],
+  ['roux_hosp','Hospitality &amp; travel solutions','Technology for hotels, residences and travel experiences.',[['For','SAL first; then hotels, developers and operators.'],['Model','Built and proven in-house, then offered to the market.']]]]},
+ {k:'mrkt',no:4,area:'Manufacturing, Retail &amp; Commerce',sub:'Manufacturing, Retail &amp; Commerce',work:1,over:'mrkt',line:'Products that take the group into kitchens, hotels and homes.',cats:[
+  ['mrkt_mfg','Manufacturing &amp; processing','Creating our own original labels, and private labels for others.',[['For','MRKT original labels, and partners that want their own label.'],['Model','In-house manufacturing and processing capacity.']]],
+  ['mrkt_orig','Original labels retail','Ready-to-cook and ready-to-heat products with a long shelf life.',[['For','Home cooks and busy households.'],['Model','Distributed through online and offline retail channels.']]],
+  ['mrkt_curated','Curated labels','Distribution and ecommerce of selected equipment, tools and products.',[['For','Professional kitchens, businesses and home cooks.'],['Model','Selected third-party labels, distributed and sold online.']]]]},
+ {k:'reel',no:5,area:'Media &amp; Content',sub:'Media &amp; Content',work:1,over:'reel_over',line:'The content engine behind every vertical. Marketing today runs on content.',cats:[
+  ['reel_digital','Digital creations','Episodes, shows and shorts.',[['For','Audiences across platforms.'],['Model','Sponsorships, partnerships and licensing of shows.']]],
+  ['reel','Live creations','Events.',[['For','Live audiences and partners.'],['Model','Tickets, sponsorships and partnerships; every event is also captured for digital.']]],
+  ['reel_b2b','B2B creations','Content developed for clients.',[['For','Hotels, developers and F&amp;B brands.'],['Model','Production fees.']]]]},
+ {k:'seed',no:6,area:'Innovation Capital',sub:'Innovation Capital',work:1,future:1,over:'seed',line:'Backing the next food &amp; hospitality ventures, starting small.',cats:[
+  ['seed_syndicate','Syndicate','Co-investing with a network of investors in early F&amp;H ventures.',[['Stage','A first test of the model.'],['Model','Deal by deal, alongside investors.']]],
+  ['seed_accel','Accelerator','A programme for early food &amp; hospitality startups.',[['Stage','First test of the model.'],['Edge','Access to TCS kitchens, MRKT channels, SAL destinations and Roux technology.']]],
+  ['seed_fund','VC fund','A venture capital fund focused on food &amp; hospitality.',[['Stage','Later, once the model is proven.'],['Model','A VC fund dedicated to food &amp; hospitality ventures.']]]]}
+];
 const items=a=>`<ul class="items">${a.map(([b,s])=>`<li><b>${b}</b><span>${s}</span></li>`).join('')}</ul>`;
 const flows=a=>`<ul class="flows">${a.map(([k,t,s])=>`<li><div class="k" style="--c:${L[k].c}"><i></i>${L[k].n} → ${t}</div><span>${s}</span></li>`).join('')}</ul>`;
 const eb=(c,t,tags='')=>`<p class="eb" style="--c:${c}"><i></i>${t}${tags}</p>`;
 const tag=t=>`<span class="tag">${t}</span>`;
 const BEATS={
- intro:{center:1,html:`${eb('#fff','A proposal by VentureWeavers for TCS Group')}<h1>LIV</h1><p class="lead" style="font-size:clamp(19px,2vw,26px);font-family:Sora">One world of food &amp; hospitality</p><span class="hint"><i></i>Scroll to fly in</span>`},
- over:{top:1,html:`${eb('#fff','The portfolio')}<h2>Six landmarks.<br>One world.</h2><p class="lead">Each building is a vertical of the group. They stand around one shared heart, LIV, and every path leads back to it.</p>`},
- liv:{html:`${eb(L.liv.c,'At the heart')}<h2>LIV Group<small>The holding company of the portfolio</small></h2><p class="lead">The centre that every vertical connects to. LIV owns and directs the portfolio, so each vertical can focus on its own customers.</p>${items([['Holding','Owns the verticals and sets one direction for the whole group.'],['Shared services','Administrative services, run once for every vertical.']])}`},
- tcs:{html:`${eb(L.tcs.c,'Vertical 1 of 6 · Education &amp; Consulting')}<h2>TCS<small>The Cooking School</small></h2><p class="lead">Where the craft is learned, practised and shared.</p>${items([['Cooking classes &amp; programmes','Original programmes, and accredited programmes.'],['Camps &amp; retreats','For individuals (B2C) and companies (B2B).'],['Cooking competitions','For individuals (B2C) and companies (B2B).'],['F&amp;B consultancy','Concepts, menus, R&amp;D, kitchen design, operations, production and talent.']])}`},
- sal1:{html:`${eb(L.sal.c,'Vertical 2 of 6 · Hospitality &amp; Experiences')}<h2>SAL<small>Hotel &amp; food experiences</small></h2><p class="lead">SAL is not just hotels. It turns food and hospitality into experiences.</p>${items([['Hotel experiences','Boutique hotels, with experiences such as aquaparks built in.'],['Food experiences','QSR and catering, for guests, hotels and developers.']])}`},
- sal2:{html:`${eb(L.sal.c,'Vertical 2 of 6 · Hospitality &amp; Experiences')}<h2>SAL Living<small>Living experiences</small></h2><p class="lead">Homes with the SAL experience built in.</p>${items([['Serviced apartments','Stays run to hotel standards.'],['Branded residences','Residences carrying the SAL brand, its services and experiences.']])}`},
- sal3:{html:`${eb(L.sal.c,'Vertical 2 of 6 · Hospitality &amp; Experiences')}<h2>SAL Journeys<small>Travel &amp; tourism experiences</small></h2><p class="lead">Experiences that bring tourists to a place, and give them a reason to stay.</p>${items([['Food &amp; culture','Cultural food experiences for tourists.'],['Wellness, sea &amp; desert','Nature, wellness and culture experiences.'],['Cooking experiences','Delivered through TCS.']])}`},
- roux:{html:`${eb(L.roux.c,'Vertical 3 of 6 · Technology Lab')}<h2>Roux<small>Technology for food &amp; hospitality</small></h2><p class="lead">A lab that builds technology for the F&amp;H industry, starting with our own portfolio.</p>${items([['Food &amp; culinary solutions','For kitchens, schools and food businesses.'],['Hospitality &amp; travel solutions','For hotels, residences and travel experiences.']])}`},
- mrkt:{html:`${eb(L.mrkt.c,'Vertical 4 of 6 · Retail &amp; Commerce',tag('Working name'))}<h2>MRKT<small>Retail &amp; Commerce</small></h2><p class="lead">Products that take the group into kitchens, hotels and homes.</p>${items([['Production &amp; manufacturing','For our own labels and for private labels.'],['Original labels','Our own product brands.'],['Private labels','Products made for partners, under their brands.'],['Curated labels','Distribution and ecommerce of selected brands, equipment and supplies.']])}`},
- reel:{html:`${eb(L.reel.c,'Vertical 5 of 6 · Media &amp; Content',tag('Working name'))}<h2>REEL<small>Media &amp; Content</small></h2><p class="lead">The content engine behind every vertical. Marketing today runs on content.</p>${items([['Digital creations','Episodes, shows and shorts.'],['Live creations','Events.'],['B2B creations','Content developed for clients.'],['Earns from','Sponsorships, partnerships and licensing.']])}`},
- seed:{html:`${eb(L.seed.c,'Vertical 6 of 6 · Innovation Capital',tag('Future')+tag('Working name'))}<h2>SEED<small>Innovation Capital</small></h2><p class="lead">Backing the next food &amp; hospitality ventures, starting small.</p>${items([['Syndicate or accelerator','The first test of the model.'],['F&amp;H venture fund','Later: a fund focused on food &amp; hospitality.']])}`},
+ intro:{center:1,html:`${eb('#fff','A proposal by VentureWeavers')}<h1>LIV</h1><p class="lead" style="font-size:clamp(19px,2vw,26px);font-family:Sora">One world of food &amp; hospitality</p><span class="hint"><i></i>Scroll to fly in</span>`},
+ over:{top:1,html:`${eb('#fff','The portfolio')}<h2>Six landmarks. One world.</h2><p class="lead">Each building is a vertical of the group. They stand around one shared heart, LIV, and every path leads back to it.</p>`},
+ liv:{html:`${eb(L.liv.c,'At the heart')}<h2>LIV Group<small>The holding company of the portfolio</small></h2><p class="lead">LIV is an integrated food &amp; hospitality group. It builds, operates and grows businesses across the whole journey: learning the craft, hosting guests, making products, building technology, telling stories and backing new ventures. Each vertical makes the others stronger.</p>${items([['Holding','Owns the verticals and sets one direction for the group.'],['Shared services','Administrative services, run once for every vertical.']])}`},
  gcc:{html:`${eb(L.gcc.c,'Beyond Egypt')}<h2>Dynamic Directions<small>Gateway to the GCC</small></h2><p class="lead">Not an active company today. Its UAE licence lets the group take any of its models into the Gulf.</p>`},
- t1:{top:1,html:`${eb('#fff','How it works together · 1 of 4')}<h2>Learning meets hospitality</h2>${flows([['tcs','SAL','Cooking experiences for guests and tourists.'],['tcs','SAL','Talent and F&amp;B consultancy for hotels and developers.']])}`},
+ t1:{top:1,html:`${eb('#fff','How it works together · 1 of 4')}<h2>Learning meets hospitality</h2>${flows([['tcs','SAL','Cooking experiences for guests and tourists.'],['tcs','SAL','Culinary consultancy for hotels and developers.']])}`},
  t2:{top:1,html:`${eb('#fff','How it works together · 2 of 4')}<h2>Products flow through the world</h2>${flows([['mrkt','SAL','Products and supplies for hotels and food outlets.'],['mrkt','TCS','Ingredients and equipment for kitchens and classes.']])}`},
  t3:{top:1,html:`${eb('#fff','How it works together · 3 of 4')}<h2>Two engines power everything</h2>${flows([['roux','every vertical','Technology built for our own portfolio first.'],['reel','every vertical','Content that markets every vertical, and earns on its own.']])}`},
  t4:{top:1,html:`${eb('#fff','How it works together · 4 of 4')}<h2>Every path leads to the heart</h2>${flows([['liv','every vertical','Shared services and one direction.'],['seed','the portfolio','New ventures that can grow into the world.'],['gcc','the Gulf','Any of our models, taken to the GCC.']])}`},
- close:{center:1,html:`${eb('#fff','The long-term shape')}<h2>One world,<br>built gradually.</h2><p class="lead">Not every landmark is built yet. This is the structure the portfolio grows into, step by step: agree the shape first, then decide what comes first.</p><button class="btn" data-go="0">Fly again</button><p class="fine">A proposal by VentureWeavers for TCS Group. MRKT, REEL and SEED are working names. Draft for discussion.</p>`}
+ close:{center:1,html:`${eb('#fff','The long-term shape')}<h2>One world,<br>built gradually.</h2><p class="lead">Not every landmark is built yet. This is the structure the portfolio grows into, step by step: agree the shape first, then decide what comes first.</p><button class="btn" data-go="0">Fly again</button><p class="fine">A proposal by VentureWeavers. MRKT, REEL and SEED are working names. Draft for discussion.</p>`}
 };
+const PH=new Set();
+for(const v of VERT){const c=L[v.k].c,tags=(v.future?tag('Future'):'')+(v.work?tag('Working name'):'');PH.add(v.over);
+ BEATS[v.k]={wide:1,html:`${eb(c,`Vertical ${v.no} of 6 · ${v.area}`,tags)}<h2>${L[v.k].n}<small>${v.sub}</small></h2><p class="lead">${v.line}</p><ul class="cats" style="--n:${v.cats.length}">${v.cats.map(([id,t])=>`<li><figure><img alt="" data-src="img/${id}_t.jpg"></figure><b>${t}</b></li>`).join('')}</ul>`};
+ v.cats.forEach(([id,t,d,m],q)=>{PH.add(id);BEATS[v.k+'_'+q]={html:`${eb(c,`${L[v.k].n} · ${q+1} of ${v.cats.length}`)}<h2>${t}</h2><p class="lead">${d}</p><ul class="model" style="--c:${c}">${m.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>`}})}
+PH.add('gcc');
 const hud=document.getElementById('hud');
-hud.innerHTML=Object.entries(BEATS).map(([k,b])=>`<section class="beat${b.center?' center':''}${b.top?' top':''}" id="b-${k}">${b.html}</section>`).join('');
+hud.innerHTML=Object.entries(BEATS).map(([k,b])=>`<section class="beat${b.center?' center':''}${b.top?' top':''}${b.wide?' wide':''}" id="b-${k}">${b.html}</section>`).join('');
 const portal=document.getElementById('portal');
-portal.innerHTML=PH.map(p=>`<div class="ph" id="p-${p}"><img alt="" data-src="img/${p}${SFX}.jpg"></div>`).join('');
+portal.innerHTML=[...PH].map(p=>`<div class="lay" id="p-${p}"><img alt="" data-src="img/${p}${SFX}.jpg"></div>`).join('');
+const ZA={liv:[.5,.36],tcs:[.5,.5],sal:[.5,.5],roux:[.5,.5],mrkt:[.5,.5],reel:[.5,.5]};const ZK=Object.keys(ZA);
+document.getElementById('zoom').innerHTML=ZK.map(k=>`<div class="lay" id="z-${k}"><img alt="" data-src="img/z_${k}${SFX}.jpg"></div>`).join('');
+function placeZoom(){const[fx,fy]=MOB?[VW*.5,VH*.32]:[VW*.6,VH*.44];ZK.forEach(k=>{const[ax,ay]=ZA[k],img=document.querySelector('#z-'+k+' img');const sc=Math.max(VW/1600,VH/893)*1.12,w=1600*sc,h=893*sc;let l=fx-ax*w,t=fy-ay*h;l=Math.min(0,Math.max(VW-w,l));t=Math.min(0,Math.max(VH-h,t));Object.assign(img.style,{inset:'auto',left:l+'px',top:t+'px',width:w+'px',height:h+'px',transformOrigin:`${ax*100}% ${ay*100}%`})})}
 
 /* trails */
 const P=k=>[L[k].x*W,L[k].y*H];
 function arc(a,b,lift=.28){const A=P(a),B=P(b),d=Math.hypot(B[0]-A[0],B[1]-A[1]);return`M${A[0].toFixed(1)} ${A[1].toFixed(1)}Q${((A[0]+B[0])/2).toFixed(1)} ${((A[1]+B[1])/2-d*lift-6).toFixed(1)} ${B[0].toFixed(1)} ${B[1].toFixed(1)}`}
 const GR={t1:[['tcs','sal']],t2:[['mrkt','sal'],['mrkt','tcs']],t3:[['roux','tcs'],['roux','sal'],['roux','mrkt'],['roux','reel'],['roux','seed'],['reel','tcs'],['reel','sal'],['reel','mrkt'],['reel','roux'],['reel','seed']],t4:[['liv','tcs'],['liv','sal'],['liv','roux'],['liv','mrkt'],['liv','reel'],['liv','seed'],['liv','gcc']]};
 let sv='';for(const g in GR){sv+=`<g id="g-${g}">`;GR[g].forEach(([a,b],q)=>{const d=arc(a,b,a==='liv'?.18:.3),c=L[a].c;sv+=`<path class="tr glow" d="${d}" stroke="${c}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path class="tr core" d="${d}" stroke="#fff" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><circle class="pulse" r="1.6" fill="#fff"><animateMotion dur="${(2.4+q*.37).toFixed(2)}s" repeatCount="indefinite" path="${d}"/></circle>`});sv+='</g>'}
-for(const k in L){const[x,y]=P(k);sv+=`<circle class="halo" id="h-${k}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" stroke="${L[k].c}"/>`}
 document.getElementById('trails').innerHTML=sv;
-
-/* clouds */
 const haze=document.getElementById('haze');let sd=7;const R=()=>(sd=sd*16807%2147483647)/2147483647;
-haze.innerHTML=Array.from({length:12},()=>{const w=30+R()*40;return`<div class="cl" style="left:${(R()*100-15).toFixed(1)}%;top:${(R()*100-15).toFixed(1)}%;width:${w.toFixed(1)}vmax;height:${(w*.6).toFixed(1)}vmax"></div>`}).join('');
-
-/* pins */
+haze.innerHTML=Array.from({length:10},()=>{const w=30+R()*40;return`<div class="cl" style="left:${(R()*100-15).toFixed(1)}%;top:${(R()*100-15).toFixed(1)}%;width:${w.toFixed(1)}vmax;height:${(w*.6).toFixed(1)}vmax"></div>`}).join('');
 const pins=document.getElementById('pins');
 const PK=['liv','tcs','sal','roux','mrkt','reel','seed','gcc'];
-pins.innerHTML=PK.map(k=>`<button class="pin" data-k="${k}" style="--c:${L[k].c}"><b><i></i>${L[k].n}</b><span></span><em></em></button>`).join('');
+pins.innerHTML=PK.map(k=>`<button class="pin" data-k="${k}" style="--c:${L[k].c}"><b><i></i>${L[k].n} <small>${L[k].s}</small></b><span></span><em></em></button>`).join('');
 const pinEls=[...pins.children];
 
 /* camera */
-const world=document.getElementById('world'),ring=document.getElementById('ring');
-const cam={x:.5,y:.47,v:1,px:0,py:0,pins:0};
-let VW=innerWidth,VH=innerHeight,T={s:1,tx:0,ty:0};
-function focus(){return MOB?[VW*.5,VH*.3]:[VW*.6,VH*.44]}
-function apply(){const[fx0,fy0]=focus();const ov=Math.max(0,Math.min(1,(cam.v-.5)/.5));const fx=fx0+(VW*.5-fx0)*ov,fy=fy0+(VH*.5-fy0)*ov;
- const s=Math.max(VW/(cam.v*W),VH/(cam.v*H*(MOB?1:1)));let tx=fx-cam.x*W*s+cam.px,ty=fy-cam.y*H*s+cam.py;
+const world=document.getElementById('world');
+const cam={x:.5,y:.5,v:1,px:0,py:0,pins:0};
+let VW=innerWidth,VH=innerHeight,T={s:1,tx:0,ty:0},lastPins=-1;
+function focus(){return MOB?[VW*.5,VH*.32]:[VW*.6,VH*.44]}
+function apply(){const[fx0,fy0]=focus();const ov=Math.max(0,Math.min(1,(cam.v-.5)/.45));const fx=fx0+(VW*.5-fx0)*ov,fy=fy0+(VH*.5-fy0)*ov;
+ const s=Math.max(VW/(cam.v*W),VH/(cam.v*H));let tx=fx-cam.x*W*s+cam.px,ty=fy-cam.y*H*s+cam.py;
  if(cam.v<=1.02){tx=Math.min(0,Math.max(VW-W*s,tx));ty=Math.min(0,Math.max(VH-H*s,ty))}
- T={s,tx,ty};world.style.transform=`translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0) scale(${s.toFixed(5)})`;
- const o=cam.pins;pinEls.forEach(el=>{const k=el.dataset.k,x=tx+L[k].x*W*s,y=ty+L[k].y*H*s;el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`;el.style.opacity=o;el.style.pointerEvents=o>.5?'auto':'none'})}
-const wp=k=>[T.tx+L[k].x*W*T.s,T.ty+L[k].y*H*T.s];
+ T={s,tx,ty};world.style.transform=`translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) scale(${s.toFixed(5)})`;
+ const o=cam.pins;if(o>0.001||lastPins!==0){pinEls.forEach(el=>{const k=el.dataset.k;el.style.transform=`translate3d(${(tx+L[k].x*W*s).toFixed(1)}px,${(ty+L[k].y*H*s).toFixed(1)}px,0) translate(-50%,-100%)`;el.style.opacity=o.toFixed(3);el.style.pointerEvents=o>.5?'auto':'none'});lastPins=o>0.001?o:0}}
 
 /* timeline */
 gsap.registerPlugin(ScrollTrigger);
 const tl=gsap.timeline({paused:true,defaults:{ease:'power2.inOut'}});
 const beat=k=>document.getElementById('b-'+k);
-function beatIn(k,at){const el=beat(k);tl.fromTo(el,{autoAlpha:0,y:40},{autoAlpha:1,y:0,duration:.45,ease:'power3.out'},at);tl.fromTo(el.querySelectorAll('.eb,h1,h2,.lead,.items li,.flows li,.hint,.btn,.fine'),{y:26,autoAlpha:0},{y:0,autoAlpha:1,stagger:.04,duration:.4,ease:'power3.out'},at)}
-function beatOut(k,at){tl.to(beat(k),{autoAlpha:0,y:-30,duration:.35,ease:'power2.in'},at)}
-function fly(t,at,dur=1.4){const from={...cam};tl.to(cam,{x:t.x,y:t.y,duration:dur,ease:'power2.inOut',onUpdate:apply},at);tl.to(cam,{keyframes:[{v:Math.max(t.v,.72),duration:dur*.45,ease:'power2.out'},{v:t.v,duration:dur*.55,ease:'power2.inOut'}],onUpdate:apply},at);tl.fromTo(haze,{autoAlpha:0,scale:1},{keyframes:[{autoAlpha:.55,scale:1.4,duration:dur*.5,ease:'power1.in'},{autoAlpha:0,scale:2,duration:dur*.5,ease:'power1.out'}]},at)}
+function beatIn(k,at){const el=beat(k);tl.fromTo(el,{autoAlpha:0,y:30},{autoAlpha:1,y:0,duration:.4,ease:'power3.out'},at);tl.fromTo(el.querySelectorAll('.eb,h1,h2,.lead,.items li,.cats li,.model li,.flows li,.hint,.btn,.fine'),{y:18,autoAlpha:0},{y:0,autoAlpha:1,stagger:.035,duration:.35,ease:'power3.out'},at+.05)}
+function beatOut(k,at){tl.to(beat(k),{autoAlpha:0,y:-24,duration:.3,ease:'power2.in'},at)}
+const pinsTo=(o,at,d=.4)=>tl.to(cam,{pins:o,duration:d,onUpdate:apply},at);
+function fly(t,at,dur=1.5){tl.to(cam,{x:t.x,y:t.y,duration:dur,ease:'power2.inOut',onUpdate:apply},at);tl.to(cam,{keyframes:[{v:Math.max(t.v,.75),duration:dur*.45,ease:'power2.out'},{v:t.v,duration:dur*.55,ease:'power2.inOut'}],onUpdate:apply},at);tl.fromTo(haze,{autoAlpha:0,scale:1},{keyframes:[{autoAlpha:.45,scale:1.35,duration:dur*.5,ease:'power1.in'},{autoAlpha:0,scale:1.9,duration:dur*.5,ease:'power1.out'}]},at)}
 function zoom(t,at,dur=1.2){tl.to(cam,{x:t.x,y:t.y,v:t.v,duration:dur,ease:'power2.inOut',onUpdate:apply},at)}
-const portalAt=()=>{const[fx,fy]=focus();return`${fx.toFixed(0)}px ${fy.toFixed(0)}px`};
-function open(ph,at){const el=document.getElementById('p-'+ph);tl.set(el,{autoAlpha:1},at);tl.fromTo(portal,{clipPath:()=>`circle(0px at ${portalAt()})`},{clipPath:()=>`circle(${Math.hypot(VW,VH)*1.05}px at ${portalAt()})`,duration:.9,ease:'power3.inOut'},at);tl.fromTo(el.querySelector('img'),{scale:1.25},{scale:1.02,duration:2.6,ease:'none'},at);tl.to('#grade2',{autoAlpha:MOB?0:1,duration:.6},at+.3);tl.add(()=>{},at);
- tl.fromTo('#ring i',{autoAlpha:.9,width:20,height:20},{autoAlpha:0,width:()=>Math.hypot(VW,VH)*.5,height:()=>Math.hypot(VW,VH)*.5,stagger:.12,duration:.9,ease:'power2.out'},at)}
-function swap(from,to,at){const a=document.getElementById('p-'+from),b=document.getElementById('p-'+to);tl.fromTo(b,{autoAlpha:1,clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0%)',duration:.9,ease:'power3.inOut'},at);tl.fromTo(b.querySelector('img'),{scale:1.2,xPercent:4},{scale:1.02,xPercent:0,duration:2.4,ease:'none'},at);tl.set(a,{autoAlpha:0},at+.92)}
-function close(ph,at){tl.to(portal,{clipPath:()=>`circle(0px at ${portalAt()})`,duration:.75,ease:'power3.inOut'},at);tl.to('#grade2',{autoAlpha:0,duration:.5},at);tl.set('#p-'+ph,{autoAlpha:0},at+.76);}
+function zIn(k,at){if(!ZA[k]){pinsTo(0,at,.3);return}const el='#z-'+k;tl.fromTo(el,{autoAlpha:0},{autoAlpha:1,duration:.55,ease:'power1.inOut'},at);tl.fromTo(el+' img',{scale:1.14},{scale:1,duration:1.8,ease:'power1.out'},at);pinsTo(0,at,.3)}
+function zOut(k,at){if(!ZA[k]){pinsTo(1,at+.5,.4);return}tl.to('#z-'+k,{autoAlpha:0,duration:.5,ease:'power1.inOut'},at);pinsTo(1,at+.5,.4)}
+const portalAt=()=>`50% ${MOB?'38%':'50%'}`;
+function open(ph,at){const el=document.getElementById('p-'+ph);tl.set(el,{autoAlpha:1},at);tl.fromTo(portal,{clipPath:()=>`circle(0px at ${portalAt()})`},{clipPath:()=>`circle(${Math.hypot(VW,VH)*.75}px at ${portalAt()})`,duration:.85,ease:'power3.inOut',immediateRender:false},at);tl.fromTo(el.querySelector('img'),{scale:1.2},{scale:1.04,duration:2,ease:'none'},at);
+ tl.fromTo('#ring i',{autoAlpha:.9,width:20,height:20,left:'50%',top:MOB?'38%':'50%'},{autoAlpha:0,width:()=>Math.hypot(VW,VH)*.5,height:()=>Math.hypot(VW,VH)*.5,stagger:.1,duration:.9,ease:'power2.out'},at)}
+function swap(from,to,at){const a=document.getElementById('p-'+from),b=document.getElementById('p-'+to);tl.fromTo(b,{autoAlpha:1,clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0%)',duration:.8,ease:'power3.inOut',immediateRender:false},at);tl.fromTo(b.querySelector('img'),{scale:1.16,xPercent:3},{scale:1.03,xPercent:0,duration:1.9,ease:'none'},at);tl.set(a,{autoAlpha:0},at+.82)}
+function close(ph,at){tl.to(portal,{clipPath:()=>`circle(0px at ${portalAt()})`,duration:.7,ease:'power3.inOut'},at);tl.set('#p-'+ph,{autoAlpha:0,clipPath:'none'},at+.72)}
 const LBL=[];const lab=(n,t,at)=>{tl.addLabel(n,at);LBL.push([n,t,at])};
-const halo=(k,at,on=1)=>tl.to('#h-'+k,{attr:{r:on?9:5},opacity:on?.9:0,duration:.6},at);
-
 let t=0;
-// intro
-tl.set(cam,{x:.5,y:.47,v:1,onUpdate:apply},0);
-lab('intro','Start',0);gsap.set(beat('intro'),{autoAlpha:1});
-t=.9;beatOut('intro',t);tl.to('#dim',{autoAlpha:0,duration:1.2},t);zoom({x:.5,y:.5,v:.93},t,1.6);
-t+=1.4;lab('over','The world',t);tl.to(cam,{pins:1,duration:.6,onUpdate:apply},t);beatIn('over',t+.1);
-if(MOB){tl.to(cam,{x:.26,duration:.7,onUpdate:apply},t);tl.to(cam,{x:.76,duration:2.4,ease:'sine.inOut',onUpdate:apply},t+.8);tl.to(cam,{x:.5,duration:.6,onUpdate:apply},t+3.3);t+=2.6}
-t+=1.3;beatOut('over',t);tl.to(cam,{pins:0,duration:.4,onUpdate:apply},t);
+tl.set(cam,{x:.5,y:.5,v:1,pins:0,onUpdate:apply},0);
+lab('intro','Start',0);
+t=.8;beatOut('intro',t);tl.to('#dim',{autoAlpha:0,duration:1.1},t);zoom({x:.5,y:.5,v:.93},t,1.5);
+t+=1.3;lab('over','The world',t);pinsTo(1,t,.7);
+if(MOB){tl.to(cam,{x:.26,duration:.7,onUpdate:apply},t+.4);tl.to(cam,{x:.76,duration:2.4,ease:'sine.inOut',onUpdate:apply},t+1.2);tl.to(cam,{x:.5,duration:.6,onUpdate:apply},t+3.7);t+=2.8}
+t+=1.2;beatIn('over',t);t+=1.5;beatOut('over',t);
 // LIV
-fly({x:L.liv.x,y:L.liv.y,v:.36},t,1.5);t+=1.4;lab('liv','LIV',t);halo('liv',t);beatIn('liv',t+.1);
-t+=1.4;beatOut('liv',t);halo('liv',t,0);
-const V=[['tcs','tcs','TCS'],['sal','sal_hotel','SAL'],['roux','roux','Roux'],['mrkt','mrkt','MRKT'],['reel','reel','REEL'],['seed','seed','SEED']];
-for(const[k,ph,name]of V){
- fly({x:L[k].x,y:L[k].y,v:.24},t,1.6);t+=1.45;lab(k,name,t);halo(k,t-.3);open(ph,t);beatIn(k==='sal'?'sal1':k,t+.45);
- if(k==='sal'){t+=1.7;beatOut('sal1',t);swap('sal_hotel','sal_living',t);beatIn('sal2',t+.5);t+=1.7;beatOut('sal2',t);swap('sal_living','sal_journeys',t);beatIn('sal3',t+.5);t+=1.7;beatOut('sal3',t);close('sal_journeys',t)}
- else{t+=1.8;beatOut(k,t);close(ph,t)}
- halo(k,t,0);t+=.5}
+fly({x:L.liv.x,y:L.liv.y,v:.42},t,1.6);zIn('liv',t+1.15);t+=1.6;lab('liv','LIV',t);beatIn('liv',t+.2);t+=1.9;beatOut('liv',t);zOut('liv',t);
+for(const v of VERT){const k=v.k;
+ fly({x:L[k].x,y:L[k].y,v:.42},t,1.6);zIn(k,t+1.15);t+=1.6;lab(k,L[k].n,t);
+ open(v.over,t+.15);beatIn(k,t+.55);t+=2.1;beatOut(k,t);
+ let prev=v.over;v.cats.forEach(([id],q)=>{swap(prev,id,t);beatIn(k+'_'+q,t+.4);t+=1.75;beatOut(k+'_'+q,t);prev=id});
+ close(prev,t);zOut(k,t+.4);t+=.6}
 // GCC
-fly({x:L.gcc.x,y:L.gcc.y+.05,v:.3},t,1.8);t+=1.6;lab('gcc','GCC',t);open('gcc',t);beatIn('gcc',t+.45);t+=1.7;beatOut('gcc',t);close('gcc',t);t+=.5;
+fly({x:L.gcc.x,y:L.gcc.y+.06,v:.38},t,1.8);t+=1.7;lab('gcc','GCC',t);pinsTo(0,t,.3);open('gcc',t);beatIn('gcc',t+.4);t+=1.8;beatOut('gcc',t);close('gcc',t);t+=.5;
 // together
-zoom({x:.5,y:.5,v:.93},t,1.6);tl.to('#dusk',{autoAlpha:1,duration:1.4,ease:'power1.inOut'},t+.2);tl.to(cam,{pins:1,duration:.6,onUpdate:apply},t+1.2);t+=1.6;
-const draw=(g,at)=>{tl.to(`#g-${g} .tr`,{strokeDashoffset:0,duration:.9,stagger:.06,ease:'power2.inOut'},at);tl.to(`#g-${g} .pulse`,{opacity:1,duration:.3},at+.7)};
+zoom({x:.5,y:.5,v:.93},t,1.6);tl.to('#dusk',{autoAlpha:1,duration:1.4,ease:'power1.inOut'},t+.2);pinsTo(1,t+1,.6);t+=1.6;
+if(MOB)lab('together','Together',t);else lab('together','Together',t);
+if(MOB){tl.to(cam,{x:.32,duration:1.4,onUpdate:apply},t);tl.to(cam,{x:.62,duration:1.6,onUpdate:apply},t+1.6);tl.to(cam,{x:.7,duration:1.6,onUpdate:apply},t+3.4);tl.to(cam,{x:.5,duration:1.6,onUpdate:apply},t+5.2)}
+const draw=(g,at)=>{tl.to(`#g-${g} .tr`,{strokeDashoffset:0,duration:.9,stagger:.05,ease:'power2.inOut'},at);tl.to(`#g-${g} .pulse`,{opacity:1,duration:.3},at+.7)};
 const dimG=(g,at)=>{tl.to(`#g-${g} .tr`,{opacity:.18,duration:.4},at);tl.to(`#g-${g} .pulse`,{opacity:0,duration:.3},at)};
-lab('together','Together',t);if(MOB){tl.to(cam,{x:.32,duration:1.4,onUpdate:apply},t);tl.to(cam,{x:.62,duration:1.6,onUpdate:apply},t+1.6);tl.to(cam,{x:.7,duration:1.6,onUpdate:apply},t+3.4);tl.to(cam,{x:.5,duration:1.6,onUpdate:apply},t+5.2)}draw('t1',t);beatIn('t1',t+.2);t+=1.5;beatOut('t1',t);dimG('t1',t);
-draw('t2',t+.2);beatIn('t2',t+.4);t+=1.7;beatOut('t2',t);dimG('t2',t);
-draw('t3',t+.2);beatIn('t3',t+.4);t+=1.7;beatOut('t3',t);dimG('t3',t);
-draw('t4',t+.2);beatIn('t4',t+.4);tl.to('#g-t1 .tr,#g-t2 .tr,#g-t3 .tr',{opacity:.5,duration:.6},t+.6);t+=1.9;beatOut('t4',t);
+draw('t1',t);beatIn('t1',t+.2);t+=1.6;beatOut('t1',t);dimG('t1',t);
+draw('t2',t+.2);beatIn('t2',t+.4);t+=1.8;beatOut('t2',t);dimG('t2',t);
+draw('t3',t+.2);beatIn('t3',t+.4);t+=1.8;beatOut('t3',t);dimG('t3',t);
+draw('t4',t+.2);beatIn('t4',t+.4);tl.to('#g-t1 .tr,#g-t2 .tr,#g-t3 .tr',{opacity:.5,duration:.6},t+.6);t+=2;beatOut('t4',t);
 // close
-tl.to(cam,{pins:0,duration:.4,onUpdate:apply},t);zoom({x:.5,y:.5,v:1},t,1.4);tl.to('#dim',{autoAlpha:.5,duration:1},t+.3);t+=1;lab('close','Close',t);beatIn('close',t);t+=1.2;tl.to({},{duration:.01},t);
+tl.to('#dim',{autoAlpha:.45,duration:1},t+.2);t+=.9;lab('close','Close',t);beatIn('close',t);t+=1.3;tl.to({},{duration:.01},t);
 
 /* scroll */
 const scroll=document.getElementById('scroll');
-const PX=MOB?62:78; // vh per timeline second
+const PX=MOB?60:66; // vh per timeline second
 scroll.style.height=(tl.duration()*PX+100)+'vh';
-const lenis=new Lenis({lerp:.075,smoothWheel:true,syncTouch:false});
+const lenis=new Lenis({lerp:.1,wheelMultiplier:.9,touchMultiplier:1.4,smoothWheel:true});
 lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(x=>lenis.raf(x*1000));gsap.ticker.lagSmoothing(0);
-const st=ScrollTrigger.create({trigger:scroll,start:'top top',end:'bottom bottom',scrub:.9,animation:tl,onUpdate:s=>{prog.style.transform=`scaleX(${s.progress.toFixed(4)})`;mark(s.progress*tl.duration())}});
 const prog=document.getElementById('prog'),chap=document.getElementById('chap'),rail=document.getElementById('rail');
+const st=ScrollTrigger.create({trigger:scroll,start:'top top',end:'bottom bottom',scrub:true,animation:tl,onUpdate:s=>{prog.style.transform=`scaleX(${s.progress.toFixed(4)})`;mark(s.progress*tl.duration())}});
 rail.innerHTML=LBL.map(([n,tt])=>`<button data-l="${n}" aria-label="${tt}"><span>${tt}</span></button>`).join('');
-const railEls=[...rail.children];let curL='';
-function mark(time){let c=LBL[0];for(const l of LBL)if(time>=l[2]-.3)c=l;if(c[0]!==curL){curL=c[0];chap.textContent=c[0]==='intro'?'One world':c[1];railEls.forEach(b=>b.classList.toggle('on',b.dataset.l===curL))}}
-const posOf=n=>{const l=LBL.find(l=>l[0]===n);return st.start+(l[2]+.55)/tl.duration()*(st.end-st.start)};
-window.__pos=posOf;window.__lenis=lenis;window.__st=st;function go(n){lenis.scrollTo(n==='intro'?0:posOf(n),{duration:2.2})}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-l],[data-k],[data-go]');if(!b)return;if(b.dataset.l)go(b.dataset.l);else if(b.dataset.k)go(b.dataset.k==='gcc'?'gcc':b.dataset.k);else go('intro')});
+const railEls=[...rail.children];
+const sheet=document.getElementById('sheet'),mnav=document.getElementById('mnav');
+sheet.innerHTML=LBL.map(([n,tt])=>`<button data-l="${n}" style="--c:${(L[n]||{}).c||'#fff'}"><i></i>${tt}</button>`).join('');
+const sheetEls=[...sheet.children];
+mnav.addEventListener('click',e=>{e.stopPropagation();const o=!sheet.classList.contains('open');sheet.classList.toggle('open',o);mnav.setAttribute('aria-expanded',o)});
+document.addEventListener('click',e=>{if(!e.target.closest('#sheet,#mnav')){sheet.classList.remove('open');mnav.setAttribute('aria-expanded','false')}});let curL='';
+function mark(time){let c=LBL[0];for(const l of LBL)if(time>=l[2]-.3)c=l;if(c[0]!==curL){curL=c[0];chap.textContent=c[0]==='intro'?'One world':c[1];railEls.forEach(b=>b.classList.toggle('on',b.dataset.l===curL));sheetEls&&sheetEls.forEach(b=>b.classList.toggle('on',b.dataset.l===curL))}}
+const posOf=n=>{const l=LBL.find(l=>l[0]===n);return st.start+(l[2]+.6)/tl.duration()*(st.end-st.start)};
+window.__pos=posOf;window.__lenis=lenis;
+function go(n){lenis.scrollTo(n==='intro'?0:posOf(n),{duration:2.4})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-l],[data-k],[data-go]');if(!b)return;if(b.dataset.l){go(b.dataset.l);sheet.classList.remove('open')}else if(b.dataset.k)go(b.dataset.k);else go('intro')});
 addEventListener('keydown',e=>{const i=LBL.findIndex(l=>l[0]===curL);if(['ArrowDown','PageDown','ArrowRight'].includes(e.key)){e.preventDefault();if(i<LBL.length-1)go(LBL[i+1][0])}else if(['ArrowUp','PageUp','ArrowLeft'].includes(e.key)){e.preventDefault();if(i>0)go(LBL[i-1][0])}});
-/* pointer parallax */
-if(!MOB&&!matchMedia('(prefers-reduced-motion:reduce)').matches)addEventListener('pointermove',e=>{gsap.to(cam,{px:(e.clientX/VW-.5)*-18,py:(e.clientY/VH-.5)*-12,duration:1.2,ease:'power2.out',onUpdate:apply,overwrite:'auto'})});
-addEventListener('resize',()=>{VW=innerWidth;VH=innerHeight;apply();ScrollTrigger.refresh()});
+if(!MOB&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let qx=gsap.quickTo(cam,'px',{duration:1.4,ease:'power2.out',onUpdate:apply}),qy=gsap.quickTo(cam,'py',{duration:1.4,ease:'power2.out'});addEventListener('pointermove',e=>{qx((e.clientX/VW-.5)*-16);qy((e.clientY/VH-.5)*-10)})}
+addEventListener('resize',()=>{VW=innerWidth;VH=innerHeight;placeZoom();apply();ScrollTrigger.refresh()});
 
-/* loading */
-const day=document.getElementById('day'),dusk=document.getElementById('dusk'),lp=document.getElementById('lp');
-function load(img,src){return new Promise(r=>{img.onload=img.onerror=()=>r();img.src=src})}
-let pct=0;const tick=setInterval(()=>{pct=Math.min(95,pct+3);lp.textContent=`Loading the world · ${pct}%`},120);
-load(day,`img/master_day${SFX}.jpg`).then(()=>{clearInterval(tick);lp.textContent='Ready';apply();setTimeout(()=>{document.getElementById('loader').classList.add('done');if(scrollY<10)gsap.from('#b-intro .eb,#b-intro h1,#b-intro .lead,#b-intro .hint',{y:40,autoAlpha:0,stagger:.12,duration:1.2,ease:'power3.out',delay:.3})},250);
- dusk.src=`img/master_dusk${SFX}.jpg`;portal.querySelectorAll('img').forEach(i=>i.src=i.dataset.src)});
-apply();
+/* loading: master first, then everything else in story order */
+const day=document.getElementById('day'),dusk=document.getElementById('dusk'),lp=document.getElementById('lp'),lbar=document.getElementById('lbar');
+const loadImg=(img,src)=>new Promise(r=>{img.onload=img.onerror=()=>r();img.decoding='async';img.src=src});
+let fake=0;const tick=setInterval(()=>{fake=Math.min(90,fake+4);lbar.style.setProperty('--p',fake+'%')},150);
+loadImg(day,`img/master_day${SFX}.jpg`).then(async()=>{clearInterval(tick);lbar.style.setProperty('--p','100%');apply();
+ setTimeout(()=>{document.getElementById('loader').classList.add('done');if(scrollY<10)gsap.fromTo('#b-intro .eb,#b-intro h1,#b-intro .lead,#b-intro .hint',{y:40,autoAlpha:0},{y:0,autoAlpha:1,stagger:.12,duration:1.2,ease:'power3.out',delay:.3})},300);
+ const rest=[...document.querySelectorAll('img[data-src]')];
+ for(let q=0;q<rest.length;q+=4)await Promise.all(rest.slice(q,q+4).map(i=>loadImg(i,i.dataset.src)));
+ loadImg(dusk,`img/master_dusk${SFX}.jpg`)});
+gsap.set('#b-intro',{autoAlpha:1});
+placeZoom();apply();
 }
 </script>
 </body>
