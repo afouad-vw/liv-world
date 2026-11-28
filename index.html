@@ -349,6 +349,8 @@ h4{font-size:11px;margin:18px 0 9px}
   #panel .pb{grid-template-columns:minmax(0,1fr);grid-template-rows:32vh minmax(0,1fr);gap:14px;padding:14px 18px 6px}
   #panel .cats{grid-template-columns:minmax(0,1fr)}
 }
+
+#panel .tabs,#conn .pills{overflow-x:auto;overflow-y:hidden;touch-action:pan-x;overscroll-behavior:contain;flex:none}
 </style>
 </head>
 <body class="m-intro">
@@ -531,7 +533,7 @@ function panTo(k,v){const[x,y]=HS[k];const tv=v||cam.v,s=cover()/tv;const yOff=m
 
 /* ---------- pointer: drag, pinch, wheel, tap ---------- */
 const ptrs=new Map();let drag=null,moved=false,lastType='mouse',pinch=null;
-stage.addEventListener('pointerdown',e=>{lastType=e.pointerType;if(mode==='vert'){drag={x0:e.clientX,y0:e.clientY,swipe:1};return}if(mode!=='world'&&mode!=='conn')return;
+stage.addEventListener('pointerdown',e=>{lastType=e.pointerType;if(tourTl){tourTl.kill();tourTl=null;pinEls.forEach(p=>p.classList.remove('on'));say('Drag to look around · Tap a landmark to preview it, tap again to open',5000)}if(mode==='vert'){drag={x0:e.clientX,y0:e.clientY,swipe:1};return}if(mode!=='world'&&mode!=='conn')return;
  ptrs.set(e.pointerId,[e.clientX,e.clientY]);gsap.killTweensOf(cam);moved=false;
  if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),v:cam.v};drag=null}
  else drag={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:performance.now(),vx:0,vy:0}});
@@ -659,12 +661,15 @@ addEventListener('resize',()=>{VW=innerWidth;VH=innerHeight;apply();if(mode==='v
 
 /* ---------- intro, toast, loading ---------- */
 function say(t,ms=5200){toast.textContent=t;toast.classList.add('show');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('show'),ms)}
-function enter(route){mode='world';setBody();pinsEl.classList.remove('off');if(!route)setHash();gsap.to('#intro',{autoAlpha:0,duration:.6,ease:'power2.in'});
+let tourTl=null;function enter(route){mode='world';setBody();pinsEl.classList.remove('off');if(!route)setHash();gsap.to('#intro',{autoAlpha:0,duration:.6,ease:'power2.in'});
  const tl=gsap.timeline();
- if(route){}else if(mob()){tl.to(cam,{x:.27,duration:1.3,ease:'power2.inOut',onUpdate:apply},.3).to(cam,{x:.74,duration:2,ease:'sine.inOut',onUpdate:apply}).to(cam,{x:.5,duration:1.1,ease:'power2.inOut',onUpdate:apply})}
+ if(route){}else if(mob()){tourTl=tl;const order=['sal','tcs','roux','liv','mrkt','reel','seed'];let at=.4;tl.to(cam,{x:.5,y:.5,v:1,duration:.01,onUpdate:apply},0);
+  order.forEach(k=>{tl.to(cam,{x:HS[k][0],y:Math.min(.62,HS[k][1]+.05),duration:.85,ease:'power2.inOut',onUpdate:apply},at);tl.add(()=>{pinEls.forEach(p=>p.classList.toggle('on',p.dataset.k===k));dock.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));say((k==='liv'?'LIV · ':L[k].n+' · ')+L[k].s,1100)},at+.55);at+=1.15});
+  tl.add(()=>{pinEls.forEach(p=>p.classList.remove('on'));dock.querySelectorAll('button').forEach(b=>b.classList.remove('on'))},at);tl.to(cam,{x:.5,y:.5,duration:1,ease:'power2.inOut',onUpdate:apply},at);
+  tl.add(()=>say('Drag to look around · Pinch to zoom · Tap a landmark to preview it, tap again to open · Use the bar below to jump to any vertical',7500),at+.9)}
  else tl.fromTo(cam,{v:1},{v:.94,duration:1.6,ease:'power2.out',onUpdate:apply},0);
  gsap.fromTo(pinEls.map(p=>p.querySelector('b')),{autoAlpha:0,y:-10},{autoAlpha:1,y:0,stagger:.07,duration:.5,ease:'power3.out',delay:.4,clearProps:'transform'});
- if(route)route();else setTimeout(()=>say(HOVER?'Hover a landmark to preview it. Click to open it.':'Drag to look around. Tap a landmark to preview it.'),900)}
+ if(route)route();else if(!mob())setTimeout(()=>say(HOVER?'Hover a landmark to preview it. Click to open it.':'Drag to look around. Tap a landmark to preview it.'),900)}
 $('#enter').onclick=()=>enter();
 function routeFromHash(saved){const h=(location.hash||saved||'').slice(1);if(!h)return null;if(h==='world')return()=>{};const[a,b]=h.split('/');if(a==='connections')return()=>{};if(L[a])return()=>setTimeout(()=>openV(a,Math.min(+b||0,pagesOf(a).length-1)),300);return null}
 
@@ -674,7 +679,7 @@ const prefetch=src=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.s
 let fake=0;const tick=setInterval(()=>{fake=Math.min(90,fake+4);lbar.style.setProperty('--p',fake+'%')},150);
 cam.v=1;apply();
 loadImg(day,img('master_day')).then(async()=>{clearInterval(tick);lbar.style.setProperty('--p','100%');apply();
- const route=routeFromHash(store.get()||await cloud.get());
+ const route=null;
  setTimeout(()=>{$('#loader').classList.add('done');if(route){gsap.set('#intro',{autoAlpha:0});enter(route)}else{gsap.set('#intro',{autoAlpha:1});gsap.fromTo('#intro .in>*',{y:30,autoAlpha:0},{y:0,autoAlpha:1,stagger:.1,duration:1.1,ease:'power3.out',delay:.2})}},300);
  const thumbs=Object.values(VERT).flatMap(v=>v.cats.map(c=>img(c[0],'_t')));
  for(let q=0;q<thumbs.length;q+=6)await Promise.all(thumbs.slice(q,q+6).map(prefetch));
