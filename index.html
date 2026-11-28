@@ -351,6 +351,9 @@ h4{font-size:11px;margin:18px 0 9px}
 }
 
 #panel .tabs,#conn .pills{overflow-x:auto;overflow-y:hidden;touch-action:pan-x;overscroll-behavior:contain;flex:none}
+
+
+#conn,#panel,#modal{overflow-x:hidden}
 </style>
 </head>
 <body class="m-intro">
@@ -404,6 +407,7 @@ h4{font-size:11px;margin:18px 0 9px}
 <script src="lib/gsap.min.js"></script>
 <script>
 {
+function revealTab(el){if(!el)return;const p=el.parentElement,pr=p.getBoundingClientRect(),er=el.getBoundingClientRect();if(er.left<pr.left)p.scrollLeft+=er.left-pr.left-16;else if(er.right>pr.right)p.scrollLeft+=er.right-pr.right+16}
 const SFX=innerWidth<=820?'_m':'';
 const mob=()=>innerWidth<=820;
 const HOVER=matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -591,9 +595,9 @@ function renderPanel(anim){const k=cur.k,v=VERT[k],c=L[k].c,n=cur.pages.length,i
  const pf=n>1?`<div class="pf"><div class="pager"><button data-act="prev" aria-label="Previous page" ${i===0?'disabled':''}>${SL}</button><span class="cnt">${i+1} / ${n}</span><button data-act="next" aria-label="Next page" ${i===n-1?'disabled':''}>${SR}</button></div>${i<n-1?`<button class="nxt" data-act="next">Next <b>${cur.pages[i+1].t}</b>${SR}</button>`:''}</div>`:'';
  if(anim&&panel.querySelector('.pg')){const pg=panel.querySelector('.pg');gsap.to(pg,{autoAlpha:0,x:-14*anim,duration:.18,ease:'power2.in',onComplete:()=>{build();gsap.fromTo(panel.querySelector('.pg'),{autoAlpha:0,x:18*anim},{autoAlpha:1,x:0,duration:.4,ease:'power3.out'})}})}else build();
  function build(){const keepHead=panel.dataset.k===k;if(!keepHead)panel.innerHTML=`<div class="ph"><div>${head}</div><button class="mx" data-act="close" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>${tabs||'<div></div>'}<div class="pb"><div class="pimg"><span class="cap"></span></div><div class="pg"></div></div>${pf||'<div></div>'}`;else{const t=panel.querySelector('.tabs');if(t)t.outerHTML=tabs;const f=panel.querySelector('.pf');if(f)f.outerHTML=pf}
-  panel.dataset.k=k;const pg=panel.querySelector('.pg');pg.innerHTML=pageHTML(k,i);pg.scrollTop=0;const on=panel.querySelector('.tabs .on');on&&on.scrollIntoView({inline:'nearest',block:'nearest'})}
+  panel.dataset.k=k;const pg=panel.querySelector('.pg');pg.innerHTML=pageHTML(k,i);pg.scrollTop=0;const on=panel.querySelector('.tabs .on');revealTab(on)}
  setCrumb();setHash()}
-function openV(k,i=0){if(mode==='vert'){if(cur.k===k){setPage(i);return}switchV(k,i);return}
+function openV(k,i=0){quiet();if(mode==='vert'){if(cur.k===k){setPage(i);return}switchV(k,i);return}
  if(mode!=='world'&&mode!=='conn')return;prevMode=mode;hoverOff();const from={...cam};mode='vert';setBody();
  cur={k,i,pages:pagesOf(k),from};panel.dataset.k='';renderPanel();showImg(cur.pages[i].id,0);gsap.set(panel,{xPercent:mob()?0:-50,yPercent:mob()?0:-50});
  const tl=gsap.timeline();pinsEl.classList.add('off');
@@ -616,7 +620,10 @@ function closeV(then){if(mode!=='vert')return;const k=cur.k,back=prevMode==='con
  tl.add(()=>pinsEl.classList.remove('off'),.8);
  if(prevMode==='conn')tl.add(()=>showConn(),.9)}
 panel.addEventListener('click',e=>{const b=e.target.closest('[data-page],[data-open],[data-act]');if(!b)return;if(b.dataset.page)setPage(+b.dataset.page);else if(b.dataset.open)openV(b.dataset.open);else if(b.dataset.act==='next')step(1);else if(b.dataset.act==='prev')step(-1);else if(b.dataset.act==='close')closeV()});
-{let sw=null;panel.addEventListener('pointerdown',e=>{if(e.target.closest('.pimg'))sw=[e.clientX,e.clientY]});panel.addEventListener('pointerup',e=>{if(!sw)return;const dx=e.clientX-sw[0],dy=e.clientY-sw[1];sw=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)step(dx<0?1:-1)})}
+function swipeable(el,fn){let sw=null;el.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('.tabs,.pills')){sw=null;return}sw=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
+ el.addEventListener('touchend',e=>{if(!sw)return;const t=e.changedTouches[0],dx=t.clientX-sw[0],dy=t.clientY-sw[1];sw=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)fn(dx<0?1:-1)},{passive:true});
+ let ps=null;el.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;ps=e.target.closest('.pimg')?[e.clientX,e.clientY]:null});el.addEventListener('pointerup',e=>{if(!ps)return;const dx=e.clientX-ps[0],dy=e.clientY-ps[1];ps=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)fn(dx<0?1:-1)})}
+swipeable(panel,d=>step(d));
 card.addEventListener('click',e=>{const b=e.target.closest('[data-open],[data-act]');if(!b)return;if(b.dataset.open)openV(b.dataset.open);else hoverOff()});
 
 /* ---------- connections ---------- */
@@ -630,11 +637,12 @@ function connHTML(){const T=THEMES[th];const pills=`<button data-th="-1" class="
  conn.innerHTML=`<div class="row"><span class="ttl">How it works together</span><div class="tabs pills">${pills}</div><button class="ibtn" data-act="cprev" aria-label="Previous thread">${ARL}</button><button class="ibtn" data-act="cnext" aria-label="Next thread">${ARR}</button></div><div class="body">${bodyH}</div>`}
 function setTheme(i){th=i;connHTML();setLinkClasses();setHash();
  if(mob()&&i>=0){const ks=[...new Set(LINKS.filter(l=>l[2]===i).flatMap(l=>[l[0],l[1]]))];const xs=ks.map(k=>L[k].x),ys=ks.map(k=>L[k].y);gsap.to(cam,{x:(Math.min(...xs)+Math.max(...xs))/2,y:(Math.min(...ys)+Math.max(...ys))/2+.12,duration:.9,ease:'power2.inOut',onUpdate:apply})}
- const on=conn.querySelector('.pills .on');on&&on.scrollIntoView({inline:'nearest',block:'nearest'})}
+ const on=conn.querySelector('.pills .on');revealTab(on)}
 conn.addEventListener('click',e=>{const b=e.target.closest('[data-th],[data-act]');if(!b)return;if(b.dataset.act==='cnext')setTheme(th>=THEMES.length-1?-1:th+1);else if(b.dataset.act==='cprev')setTheme(th<=-1?THEMES.length-1:th-1);else setTheme(+b.dataset.th)});
 function showConn(){connHTML();setLinkClasses();gsap.fromTo(conn,{autoAlpha:0,y:20},{autoAlpha:1,y:0,duration:.5,ease:'power3.out'});gsap.to('#dusk',{opacity:1,duration:.9});gsap.to('.lnk path',{strokeDashoffset:0,duration:1,stagger:.01,ease:'power2.inOut',onComplete:()=>$('#arcs').classList.add('live')})}
 function hideConn(tl,at){tl.to(conn,{autoAlpha:0,y:16,duration:.3,ease:'power2.in'},at)}
-function openConn(){if(mode==='vert'){prevMode='conn';closeV();return}if(mode!=='world')return;hoverOff();mode='conn';setBody();th=-1;connHTML();setLinkClasses();setCrumb();setHash();
+function quiet(){toast.classList.remove('show');clearTimeout(say.t);if(typeof tourTl!=='undefined'&&tourTl){tourTl.kill();tourTl=null;pinEls.forEach(p=>p.classList.remove('on'))}}
+function openConn(){quiet();if(mode==='vert'){prevMode='conn';closeV();return}if(mode!=='world')return;hoverOff();mode='conn';setBody();th=-1;connHTML();setLinkClasses();setCrumb();setHash();
  const tl=gsap.timeline();tl.to('#dusk',{opacity:1,duration:1.1,ease:'power1.inOut'},0);
  if(!mob())tl.to(cam,{x:.5,y:.5,v:1,duration:1,ease:'power2.inOut',onUpdate:apply},0);
  tl.fromTo('.lnk path',{strokeDashoffset:1},{strokeDashoffset:0,duration:1.1,stagger:.012,ease:'power2.inOut'},.3);
@@ -642,6 +650,7 @@ function openConn(){if(mode==='vert'){prevMode='conn';closeV();return}if(mode!==
  tl.fromTo(conn,{autoAlpha:0,y:20},{autoAlpha:1,y:0,duration:.5,ease:'power3.out'},.5)}
 function closeConn(){if(mode!=='conn')return;hoverOff();mode='world';setBody();setCrumb();setHash();$('#arcs').classList.remove('live');
  const tl=gsap.timeline();hideConn(tl,0);tl.to('.lnk path',{strokeDashoffset:1,duration:.6,ease:'power2.in'},0);tl.to('#dusk',{opacity:0,duration:.9,ease:'power1.inOut'},.2)}
+swipeable(conn,d=>conn.querySelector(`[data-act=${d>0?'cnext':'cprev'}]`).click());
 $('#bConn').onclick=()=>{if(mode==='conn')closeConn();else openConn()};
 $('#bClose').onclick=()=>closeV();
 $('#home').onclick=()=>{if(mode==='vert'){prevMode='world';closeV()}else if(mode==='conn')closeConn();else if(mode==='world'){hoverOff();gsap.to(cam,{x:.5,y:.5,v:1,duration:.9,ease:'power2.inOut',onUpdate:apply})}};
@@ -658,6 +667,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){if(mode==='vert')closeV();el
  else if(mode==='vert'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
  else if(mode==='conn'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();conn.querySelector(`[data-act=${e.key==='ArrowRight'?'cnext':'cprev'}]`).click()}});
 addEventListener('resize',()=>{VW=innerWidth;VH=innerHeight;apply();if(mode==='vert')gsap.set(view,{clipPath:`circle(${R()}px at 50% 50%)`})});
+
 
 /* ---------- intro, toast, loading ---------- */
 function say(t,ms=5200){toast.textContent=t;toast.classList.add('show');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('show'),ms)}
