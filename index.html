@@ -363,6 +363,8 @@ h4{font-size:11px;margin:18px 0 9px}
   .pin b small{display:block!important;flex-basis:100%;padding-left:0;font-size:10px;letter-spacing:.01em;white-space:nowrap}
   #pins.mini .pin b small{display:none!important}
 }
+
+#panel.swiping,#conn.swiping{user-select:none;-webkit-user-select:none;cursor:grabbing}
 </style>
 </head>
 <body class="m-intro">
@@ -439,28 +441,28 @@ const L={
 const HS={liv:[.505,.52,.072,.07],tcs:[.294,.43,.08,.085],sal:[.24,.68,.1,.19],roux:[.441,.37,.052,.07],mrkt:[.605,.38,.072,.07],reel:[.805,.48,.125,.1],seed:[.795,.68,.13,.13],gcc:[.594,.09,.1,.05]};
 const SEQ=['liv','tcs','sal','roux','mrkt','reel','seed','gcc'];
 const VERT={
- tcs:{no:1,area:'Education &amp; Consulting',sub:'The Cooking School',over:'tcs',line:'Where the craft is learned, practised and shared.',cats:[
+ tcs:{no:1,area:'Education &amp; Consulting',sub:'The Cooking School',over:'tcs',line:'Where people learn to cook, and food businesses learn to get it right.',cats:[
   ['tcs_classes','Cooking classes &amp; programmes','Hands-on cooking classes and structured programmes, from one-off recreational sessions to accredited professional diplomas.',[['For','Individuals and families (B2C); teams and institutions (B2B).'],['Model','Course and programme fees. Accredited programmes are delivered with international partners.']]],
   ['tcs_camps','Camps &amp; retreats','Multi-day culinary camps and retreats that combine cooking with travel and wellbeing, in inspiring places.',[['For','Travellers and food lovers (B2C); corporate offsites and team building (B2B).'],['Model','Packaged programmes, hosted with SAL destinations.']]],
   ['tcs_comp','Cooking competitions','Cooking competitions for amateur, student and professional cooks that discover new talent and build the TCS brand.',[['For','Amateur and student chefs (B2C); corporate and partner-branded competitions (B2B).'],['Model','Entries, sponsorships and media, produced with REEL.']]],
   ['tcs_consult','Culinary consultancy','Expert culinary support for food and hospitality businesses: concepts, menus, product development and R&amp;D, kitchen design, operations and production management.',[['For','Restaurants, hotels, developers and food businesses (B2B).'],['Model','Project fees and retainers.']]]]},
- sal:{no:2,area:'Hospitality &amp; Experiences',sub:'Hospitality as experiences',over:'sal_over',line:'SAL is not just hotels. It turns food and hospitality into experiences.',cats:[
+ sal:{no:2,area:'Hospitality &amp; Experiences',sub:'Hospitality as experiences',over:'sal_over',line:'Hospitality turned into experiences: places to stay, live, eat and explore.',cats:[
   ['sal_hotel','Hotel experiences','Boutique hotels where food, culture and wellness experiences are part of every stay, not an add-on.',[['For','Guests and travellers.'],['Model','Operated by SAL; assets typically funded by developer partners.']]],
   ['sal_living','Living experiences','Serviced apartments and branded residences that bring SAL\'s hospitality and services into everyday living.',[['For','Residents, owners and developers.'],['Model','Residences carrying the SAL brand and services, operated by SAL.']]],
   ['sal_food','Food experiences','Three food formats: quick-service restaurants, fine catering for events, and a fine cloud kitchen that delivers high-end food from the same catering kitchen.',[['For','Guests, hotels, developers and home diners.'],['Model','Own QSR concepts and fine catering. The same catering kitchen runs a fine cloud kitchen, delivering high-end food.']]],
   ['sal_journeys','Travel &amp; tourism experiences','Curated journeys built around food, wellness, the sea and culture, with cooking experiences delivered by TCS.',[['For','Tourists and travellers.'],['Model','Curated experiences; cooking experiences delivered through TCS.']]]]},
- roux:{no:3,area:'Technology Lab',sub:'Technology for food &amp; hospitality',over:'roux',line:'A lab that builds technology for the F&amp;H industry, starting with our own portfolio.',cats:[
+ roux:{no:3,area:'Technology Lab',sub:'Technology for food &amp; hospitality',over:'roux',line:'Smart technology for food &amp; hospitality, proven first in our own businesses.',cats:[
   ['roux_food','Food &amp; culinary solutions','Technology for kitchens, culinary schools and food businesses, built and proven inside our own verticals first.',[['For','TCS, MRKT and SAL food first; then the wider industry.'],['Model','Built and proven in-house, then offered to the market.']]],
   ['roux_hosp','Hospitality &amp; travel solutions','Technology for hotels, residences and travel experiences, built and proven in SAL first.',[['For','SAL first; then hotels, developers and operators.'],['Model','Built and proven in-house, then offered to the market.']]]]},
- mrkt:{no:4,area:'Manufacturing &amp; Retail',sub:'Manufacturing &amp; Retail',work:1,over:'mrkt',line:'Products that take the group into kitchens, hotels and homes. MRKT makes them, sells them in retail, and runs the commerce: distribution and e-commerce.',cats:[
+ mrkt:{no:4,area:'Manufacturing &amp; Retail',sub:'Manufacturing &amp; Retail',work:1,over:'mrkt',line:'Food products made, sold and delivered: our own labels, private labels and curated brands, in stores and online.',cats:[
   ['mrkt_mfg','Manufacturing &amp; processing','Our own production and processing capacity, making MRKT\'s original labels and private labels for other brands.',[['For','MRKT original labels, and partners that want their own label.'],['Model','In-house manufacturing and processing capacity.']]],
   ['mrkt_orig','Original labels retail','MRKT\'s own ready-to-cook and ready-to-heat products with a long shelf life, sold through online and offline retail.',[['For','Home cooks and busy households.'],['Model','Distributed through online and offline retail channels.']]],
   ['mrkt_curated','Curated labels','The commerce arm of MRKT: distribution and e-commerce of selected third-party equipment, tools and food products.',[['For','Professional kitchens, businesses and home cooks.'],['Model','Selected third-party labels, distributed and sold online.']]]]},
- reel:{no:5,area:'Media &amp; Content',sub:'Media &amp; Content',work:1,over:'reel_over',line:'The content engine behind every vertical. Marketing today runs on content.',cats:[
+ reel:{no:5,area:'Media &amp; Content',sub:'Media &amp; Content',work:1,over:'reel_over',line:'A content engine for the food &amp; hospitality industry, creating shows, events and brand content, and serving our own portfolio too.',cats:[
   ['reel_digital','Digital creations','Episodes, shows and short-form content for digital platforms, built around food and hospitality.',[['For','Audiences across platforms.'],['Model','Sponsorships, partnerships and licensing of shows.']]],
   ['reel','Live creations','Live events for audiences and partners. Each one is also captured as content for digital.',[['For','Live audiences and partners.'],['Model','Tickets, sponsorships and partnerships; every event is also captured for digital.']]],
   ['reel_b2b','B2B creations','Content produced for clients such as hotels, developers and F&amp;B brands.',[['For','Hotels, developers and F&amp;B brands.'],['Model','Production fees.']]]]},
- seed:{no:6,area:'Innovation Capital',sub:'Innovation Capital',work:1,future:1,over:'seed',line:'Backing the next food &amp; hospitality ventures, starting small.',cats:[
+ seed:{no:6,area:'Innovation Capital',sub:'Innovation Capital',work:1,future:1,over:'seed',line:'Backing the next generation of food &amp; hospitality ventures, from first deals to a dedicated fund.',cats:[
   ['seed_syndicate','Syndicate','A network of investors that co-invests, deal by deal, in early food and hospitality ventures.',[['Stage','A first test of the model.'],['Model','Deal by deal, alongside investors.']]],
   ['seed_accel','Accelerator','A programme that helps early food and hospitality startups grow, with access to the group\'s kitchens, channels, destinations and technology.',[['Stage','A first test of the model.'],['Edge','Access to TCS kitchens, MRKT channels, SAL destinations and Roux technology.']]],
   ['seed_fund','VC fund','A venture capital fund dedicated to food and hospitality, planned once the syndicate and accelerator have proven the model.',[['Stage','Later, once the model is proven.'],['Model','A VC fund dedicated to food &amp; hospitality ventures.']]]]}
@@ -471,7 +473,7 @@ const LINKS=[
  ['mrkt','sal',1,'Products and supplies for hotels and food outlets.'],
  ['mrkt','tcs',1,'Ingredients and equipment for kitchens and classes.'],
  ...['tcs','sal','mrkt','reel','seed'].map(k=>['roux',k,2,'Technology built for our own portfolio first, then offered to the industry.']),
- ...['tcs','sal','mrkt','roux','seed'].map(k=>['reel',k,3,'Content that markets every vertical, and earns on its own.']),
+ ...['tcs','sal','mrkt','roux','seed'].map(k=>['reel',k,3,'Shows, events and brand content that market the vertical.']),
  ...['tcs','sal','roux','mrkt','reel','seed'].map(k=>['liv',k,4,'Shared administrative services and one direction for the group.']),
  ['tcs','seed',5,'Accelerator startups get access to TCS kitchens.'],
  ['mrkt','seed',5,'Accelerator startups get access to MRKT channels.'],
@@ -483,7 +485,7 @@ const THEMES=[
  {t:'Learning meets hospitality',s:'Learning',lead:'TCS brings the craft into SAL hotels, residences and journeys.'},
  {t:'Products flow through the world',s:'Products',lead:'MRKT makes and sources the products the other verticals run on.'},
  {t:'Technology for every vertical',s:'Technology',lead:'Roux builds technology for our own verticals first, then for the F&amp;H industry.'},
- {t:'Content for every vertical',s:'Content',lead:'REEL is the content engine. It markets every vertical and earns on its own.'},
+ {t:'Content for every vertical',s:'Content',lead:'REEL creates content for the food &amp; hospitality industry, and puts that engine to work for every vertical in the portfolio.'},
  {t:'One heart',s:'The heart',lead:'LIV holds the verticals, runs shared services and sets one direction.'},
  {t:'Room to grow',s:'Growth',lead:'SEED backs new ventures with the whole world behind them, and the GCC licence takes our models to the Gulf.'}
 ];
@@ -631,7 +633,10 @@ function closeV(then){if(mode!=='vert')return;const k=cur.k,back=prevMode==='con
 panel.addEventListener('click',e=>{const b=e.target.closest('[data-page],[data-open],[data-act]');if(!b)return;if(b.dataset.page)setPage(+b.dataset.page);else if(b.dataset.open)openV(b.dataset.open);else if(b.dataset.act==='next')step(1);else if(b.dataset.act==='prev')step(-1);else if(b.dataset.act==='close')closeV()});
 function swipeable(el,fn){let sw=null;el.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('.tabs,.pills')){sw=null;return}sw=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
  el.addEventListener('touchend',e=>{if(!sw)return;const t=e.changedTouches[0],dx=t.clientX-sw[0],dy=t.clientY-sw[1];sw=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)fn(dx<0?1:-1)},{passive:true});
- let ps=null;el.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;ps=e.target.closest('.pimg')?[e.clientX,e.clientY]:null});el.addEventListener('pointerup',e=>{if(!ps)return;const dx=e.clientX-ps[0],dy=e.clientY-ps[1];ps=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)fn(dx<0?1:-1)})}
+ let ps=null;el.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button!==0||e.target.closest('.tabs,.pills,button,a,input'))return;ps=[e.clientX,e.clientY]});
+ el.addEventListener('pointermove',e=>{if(ps&&Math.abs(e.clientX-ps[0])>8)el.classList.add('swiping')});
+ addEventListener('pointerup',e=>{if(!ps)return;el.classList.remove('swiping');const dx=e.clientX-ps[0],dy=e.clientY-ps[1];ps=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.3){const sel=getSelection();sel&&sel.removeAllRanges();fn(dx<0?1:-1)}});
+ let acc=0,lock=0,rt=0;el.addEventListener('wheel',e=>{if(e.target.closest('.tabs,.pills'))return;if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();if(performance.now()<lock)return;acc+=e.deltaX;clearTimeout(rt);rt=setTimeout(()=>acc=0,180);if(Math.abs(acc)>70){fn(acc>0?1:-1);acc=0;lock=performance.now()+650}},{passive:false})}
 swipeable(panel,d=>step(d));
 card.addEventListener('click',e=>{const b=e.target.closest('[data-open],[data-act]');if(!b)return;if(b.dataset.open)openV(b.dataset.open);else hoverOff()});
 
