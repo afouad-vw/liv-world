@@ -462,9 +462,10 @@ const VERT={
   ['reel_digital','Digital creations','Food &amp; hospitality stories made for every screen, building audiences that brands and destinations want to reach.',[['Offerings','Episodes &amp; shows · Shorts'],['For','Audiences across platforms.'],['Model','Sponsorships, partnerships and licensing of shows.']]],
   ['reel','Live creations','Events that bring food &amp; hospitality to life in front of an audience, and keep living online afterwards.',[['Offerings','Live events · Live shows · Event content for digital'],['For','Live audiences and partners.'],['Model','Tickets, sponsorships and partnerships; every event is also captured for digital.']]],
   ['reel_b2b','B2B creations','Brand content for the industry, made by people who know it from the inside.',[['Offerings','Brand films · Social content · Campaign content'],['For','Hotels, developers and F&amp;B brands.'],['Model','Production fees.']]]]},
- seed:{no:6,area:'Innovation Hub &amp; Capital',sub:'Innovation Hub &amp; Capital',future:1,over:'seed',line:'Backing the next generation of food &amp; hospitality ventures, from first deals to a dedicated fund.',cats:[
+ seed:{no:6,area:'Innovation Hub &amp; Capital',sub:'Innovation Hub &amp; Capital',future:1,over:'seed',line:'Backing and housing the next generation of food &amp; hospitality ventures, from a shared kitchen lab to a dedicated fund.',cats:[
   ['seed_syndicate','Syndicate','A smart way to back early food &amp; hospitality ventures alongside experienced investors, with the operating know-how of the whole group behind every deal.',[['Offerings','Deal-by-deal co-investment · Investor network · Operator-led due diligence'],['Stage','A first test of the model.'],['Model','Deal by deal, alongside investors.']]],
   ['seed_accel','Accelerator','A launchpad for food &amp; hospitality startups that gives founders what money alone can\'t: kitchens, channels, destinations and technology.',[['Offerings','Accelerator programme · Mentoring by operators · Access to TCS, MRKT, SAL &amp; Roux'],['Stage','A first test of the model.'],['Edge','Access to TCS kitchens, MRKT channels, SAL destinations and Roux technology.']]],
+  ['seed_spaces','Spaces','A home for food &amp; hospitality founders: co-working built for the industry, a shared kitchen lab to cook, test and launch, and a TCS branch on site.',[['Offerings','Co-working for F&amp;B and hospitality ventures · Shared kitchen lab · TCS branch'],['For','Founders and teams building food &amp; hospitality ventures, from LIV Ventures and beyond.'],['Model','Memberships and kitchen-lab bookings; the TCS branch runs classes and programmes on site.']]],
   ['seed_fund','VC fund','A dedicated food &amp; hospitality fund: the next step once the syndicate and accelerator have proven the model.',[['Offerings','Early-stage investments · Growth support · Portfolio value creation'],['Stage','Later, once the model is proven.'],['Model','A VC fund dedicated to food &amp; hospitality ventures.']]]]}
 };
 /* working relationships: [from, to, theme, text] */
@@ -475,7 +476,7 @@ const LINKS=[
  ...['tcs','sal','mrkt','reel','seed'].map(k=>['roux',k,2,'Technology built for our own portfolio first, then offered to the industry.']),
  ...['tcs','sal','mrkt','roux','seed'].map(k=>['reel',k,3,'Shows, events and brand content that market the vertical.']),
  ...['tcs','sal','roux','mrkt','reel','seed'].map(k=>['liv',k,4,'Shared administrative services and one direction for the group.']),
- ['tcs','seed',5,'Accelerator startups get access to TCS kitchens.'],
+ ['tcs','seed',5,'Accelerator startups get access to TCS kitchens, and a TCS branch runs inside Spaces.'],
  ['mrkt','seed',5,'Accelerator startups get access to MRKT channels.'],
  ['sal','seed',5,'Accelerator startups get access to SAL destinations.'],
  ['seed','liv',5,'New ventures that can grow into the portfolio.'],
@@ -489,7 +490,7 @@ const THEMES=[
  {t:'One heart',s:'The heart',lead:'LIV holds the verticals, runs shared services and sets one direction.'},
  {t:'Room to grow',s:'Growth',lead:'LIV Ventures backs new food &amp; hospitality startups with the whole world behind them, and the GCC licence takes our models to the Gulf.'}
 ];
-const ZK=new Set(['liv','tcs','sal','roux','mrkt','reel']);
+const ZK=new Set(['liv','tcs','sal','roux','mrkt','reel','seed']);
 const img=(id,sz=SFX)=>`img/${id}${sz}.jpg`;
 const eb=(c,t,tags='')=>`<p class="eb" style="--c:${c}"><i></i>${t}${tags}</p>`;
 const tag=t=>`<span class="tag">${t}</span>`;
