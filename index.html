@@ -387,6 +387,7 @@ h4{font-size:11px;margin:18px 0 9px}
 .rph li i{flex:none;width:8px;height:8px;border-radius:50%;margin-top:5px;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}
 .rph li b{display:block;font-size:13px;color:#fff}.rph li span{display:block;font-size:12px;line-height:1.45;color:rgba(244,247,245,.7);margin-top:2px}
 .offg{flex-basis:100%;margin:8px 0 0;font:600 10.5px/1.2 Sora,Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:rgba(244,247,245,.55)}.offg:first-child{margin-top:0}
+.mini-cats .more figure{display:grid;place-items:center;background:rgba(255,255,255,.06);border-style:dashed}.mini-cats .more span{font:600 18px/1 Sora,Arial,sans-serif;color:rgba(244,247,245,.85)}
 /* status quo */
 .sqb{display:inline-flex;align-items:center;gap:7px;margin:14px 0 2px;padding:6px 10px 6px 9px;border-radius:7px;border:1px dashed color-mix(in srgb,var(--c) 75%,transparent);background:transparent;font:600 12px/1.2 Sora,Arial,sans-serif;letter-spacing:.02em;color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s}
 .sqb i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
@@ -586,7 +587,7 @@ function cardHTML(k){const v=VERT[k],c=L[k].c;let h=`<button class="ibtn x" aria
  else if(k==='liv')h+=eb(c,'At the heart · Group holding')+`<h3>LIV Group<small>The holding company</small></h3>`;
  else h+=eb(c,'Beyond Egypt · GCC gateway')+`<h3>Dynamic Directions<small>Gateway to the GCC</small></h3>`;
  if(mode==='conn'){const w=k==='liv'?withList(k):withList(k,5);h+=`<p class="line">${k==='liv'?'Linked to every vertical:':'Works with:'}</p><ul class="links">${(k==='liv'?[['Every vertical','#fff','Shared services and one direction.'],['LIV Ventures',L.seed.c,'New ventures that can grow into the portfolio.'],['GCC',L.gcc.c,'Any of our models, taken into the Gulf.']]:w.map(([o,t])=>[o==='gcc'?'GCC':L[o].n,L[o].c,t])).map(([n,c,t])=>`<li style="--c:${c}"><i></i><b>${n}</b><span>${t}</span></li>`).join('')}</ul>`}
- else if(v)h+=`<p class="line">${v.line}</p><ul class="mini-cats" style="--n:${v.cats.length}">${v.cats.map(([id,t])=>`<li><figure><img alt="" src="${img(id,'_t')}"></figure>${t}</li>`).join('')}</ul>`;
+ else if(v)h+=`<p class="line">${v.line}</p><ul class="mini-cats" style="--n:${Math.min(v.cats.length,4)}">${(v.cats.length>4?v.cats.slice(0,3):v.cats).map(([id,t])=>`<li><figure><img alt="" src="${img(id,'_t')}"></figure>${t}</li>`).join('')}${v.cats.length>4?`<li class="more"><figure><span>+${v.cats.length-3}</span></figure>${v.cats.slice(3).map(c=>c[1]).join(' · ')}</li>`:''}</ul>`;
  else if(k==='liv')h+=`<p class="line">An integrated food &amp; hospitality group. It builds, operates and grows businesses across the whole journey.</p>`;
  else h+=`<p class="line">Not an active company today. Its UAE licence lets the group take any of its models into the Gulf.</p>`;
  h+=`<div class="cfoot"><span class="hintx">${HOVER?'Click the landmark to open':''}</span><button class="go" data-open="${k}">Open ${k==='gcc'?'GCC':L[k].n} ${ARR}</button></div>`;return h}
